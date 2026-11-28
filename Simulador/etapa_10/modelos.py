@@ -11,11 +11,14 @@ class EscenarioSimulacion:
     id: str
     bloques_evaluados: tuple[int, ...] = (1, 2, 3, 4, 5)
     descripcion: str = "Jornada continua con los parametros vigentes."
+    factor_demanda: float = 1.0
 
     def __post_init__(self):
         bloques = tuple(self.bloques_evaluados)
         if not isinstance(self.id, str) or not self.id.strip():
             raise ValueError("El escenario requiere un ID.")
+        if not isfinite(self.factor_demanda) or self.factor_demanda <= 0:
+            raise ValueError("El factor de demanda debe ser finito y positivo.")
         if (not bloques or any(type(b) is not int or b not in range(1, 6) for b in bloques)
                 or len(set(bloques)) != len(bloques)):
             raise ValueError("Elegir bloques distintos entre 1 y 5.")
@@ -61,6 +64,9 @@ class ResultadoReplica:
     fin_min: float
     version_motor: str
     huellas_codigo: tuple[tuple[str, str], ...]
+    retencion_estrategica: bool = False
+    retenciones: tuple[dict, ...] = ()
+    disponibilidad: tuple[tuple[int, int, float], ...] = ()
 
 
 @dataclass(frozen=True)

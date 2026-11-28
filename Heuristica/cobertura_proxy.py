@@ -67,14 +67,11 @@ def preparar_cobertura(D):
                             limites.y_min + y * (limites.y_max - limites.y_min))
             for bi, base_id in enumerate(D['ids_bases']):
                 origen = catalogos.bases[base_id].posicion
-                tiempos = np.full((len(prioridades), len(bloques)), np.inf)
-                # La geometría de las dos rutas no cambia con prioridad ni bloque.
-                for sentido in ('HV', 'VH'):
-                    ruta = calculador.calcular_ruta(origen, destino, int(bloques[0]['bloque_id']),
-                                                   1.0, sentido)
-                    if ruta.distancia_km == 0:
-                        tiempos[:] = 0
-                        continue
+                # La geometría HV operacional no cambia con prioridad ni bloque.
+                ruta = calculador.calcular(origen, destino, int(bloques[0]['bloque_id']), 1.0)
+                if ruta.distancia_km == 0:
+                    tiempos = np.zeros((len(prioridades), len(bloques)))
+                else:
                     congestion = np.array([
                         math.fsum(s.distancia_km * catalogos.congestion[
                             s.zona_id, int(b['bloque_id'])] for s in ruta.segmentos)
@@ -83,7 +80,7 @@ def preparar_cobertura(D):
                     velocidad = np.clip(calculador.velocidad_base * multiplicadores[:, None]
                                         / congestion[None, :], calculador.velocidad_minima,
                                         calculador.velocidad_maxima)
-                    tiempos = np.minimum(tiempos, 60 * ruta.distancia_km / velocidad)
+                    tiempos = 60 * ruta.distancia_km / velocidad
                 alcanzable[zi, :, :, si, bi] = tiempos <= objetivos[:, None]
     return dict(alcanzable=alcanzable, q=q, pesos_bloques=lambdas / lambdas.sum(),
                 pesos_puntos=pesos_puntos, tabla=tabla_cobertura(D['lam']),

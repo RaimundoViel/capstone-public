@@ -1,5 +1,6 @@
 """Carga datos reales y adapta las replicas del simulador a la heuristica."""
 from collections import Counter
+from dataclasses import replace
 import csv
 import json
 from math import fsum
@@ -8,15 +9,33 @@ from pathlib import Path
 import numpy as np
 
 from Simulador.etapa_1 import ConfiguracionInicial, cargar_catalogos
+from Simulador.etapa_1.configuracion import FLOTA_TOTAL
 from Simulador.etapa_4 import CalculadorViajes
 from Simulador.etapa_9.kpis import calcular_kpis
 from Simulador.etapa_10.experimento import ejecutar_replica, preparar_replica
+from Simulador.etapa_10.diagnostico import indicadores_disponibilidad
 from Simulador.etapa_10.modelos import EscenarioSimulacion
-from Simulador.etapa_10.motor import crear_motor
+from Simulador.etapa_10.motor import crear_motor, crear_motor_con_retencion
 
 
 ESCENARIO_HEURISTICA = EscenarioSimulacion("busqueda_heuristica")
 VERSION_MOTOR = "Simulador.etapa_10.motor:crear_motor"
+
+
+def modalidad_motor(datos):
+    activa = datos.get("retencion_estrategica", False)
+    if type(activa) is not bool:
+        raise ValueError("retencion_estrategica debe ser booleana.")
+    if datos.get("_modalidad_cache", False) != activa:
+        for clave in ("cache_simulador", "detalle_validacion", "disponibilidad_validacion",
+                      "replicas_vecindad", "cache_diagnostico_vecindad"):
+            datos.pop(clave, None)
+    datos["_modalidad_cache"] = activa
+    return crear_motor_con_retencion if activa else crear_motor
+
+
+def version_motor(datos):
+    return "Simulador.etapa_10.motor:" + modalidad_motor(datos).__name__
 
 
 def _leer_csv(ruta):
@@ -24,12 +43,16 @@ def _leer_csv(ruta):
         return list(csv.DictReader(archivo))
 
 
-def cargar_datos(raiz=None):
-    """Lee la carpeta de parametros y prepara los datos del proxy de busqueda."""
+def cargar_datos(raiz=None, *, aumento_demanda_pct=0, flota=None):
+    """Lee parametros y tiempos de viaje usados por las propuestas y el proxy."""
     raiz = Path(raiz) if raiz else Path(__file__).resolve().parents[1]
+    # Mantener el ID conserva las semillas derivadas de demanda y duraciones.
+    escenario = replace(ESCENARIO_HEURISTICA,
+                        factor_demanda=1.0 + aumento_demanda_pct / 100)
     carpeta = raiz / "Simulador" / "parametros"
     catalogos = cargar_catalogos(raiz)
     constantes = json.loads((carpeta / "constantes.json").read_text(encoding="utf-8"))
+    flota_referencia = constantes["flota_total"]
     probabilidades_zona = {
         f["zona_id"]: float(f["probabilidad"])
         for f in _leer_csv(carpeta / "probabilidades_zona.csv")
@@ -44,20 +67,22 @@ def cargar_datos(raiz=None):
                       for f in _leer_csv(carpeta / "bloques.csv"))
     ids_bases = sorted(catalogos.bases)
     ids_zonas = sorted(catalogos.zonas)
-    lam = lam_diaria * np.array([
+    lam = (lam_diaria * escenario.factor_demanda) * np.array([
         probabilidades_zona[zona] for zona in ids_zonas
     ])[:, None] * probabilidad_prioridad[None, :]
 
-    # El proxy resume prioridad y bloque en un ETA representativo P3/bloque 3.
+    # ETA geografico representativo P3/bloque 3. Tambien lo usa la vecindad
+    # simulada para localizar bases cercanas, sin estimar una nota proxy.
     calculador = CalculadorViajes(catalogos, raiz)
     prioridad_representativa = catalogos.prioridades[
         prioridades[2]["prioridad_id"]
     ]
     tiempo = np.empty((len(ids_zonas), len(ids_bases)))
     for i, zona_id in enumerate(ids_zonas):
-        origen = catalogos.zonas[zona_id].centroide
+        destino = catalogos.zonas[zona_id].centroide
         for j, base_id in enumerate(ids_bases):
-            destino = catalogos.bases[base_id].posicion
+            # Con HV fija, invertir origen/destino puede cambiar la congestión.
+            origen = catalogos.bases[base_id].posicion
             tiempo[i, j] = calculador.calcular(
                 origen, destino, 3, prioridad_representativa.multiplicador_velocidad
             ).duracion_min
@@ -65,6 +90,8 @@ def cargar_datos(raiz=None):
     return {
         "raiz": raiz,
         "catalogos": catalogos,
+        "escenario": escenario,
+        "aumento_demanda_pct": aumento_demanda_pct,
         "ids_bases": ids_bases,
         "ids_zonas": ids_zonas,
         "cap_base": np.array([catalogos.bases[b].capacidad for b in ids_bases]),
@@ -74,7 +101,8 @@ def cargar_datos(raiz=None):
             catalogos.prioridades[f["prioridad_id"]].objetivo_min for f in prioridades
         ]),
         "prioridad_id_por_rango": [f["prioridad_id"] for f in prioridades],
-        "flota": constantes["flota_total"],
+        "flota_referencia": flota_referencia,
+        "flota": flota_referencia if flota is None else flota,
         "minimo_base": constantes["minimo_ambulancias_base_activa"],
         "t_servicio": 75.0,
         "realizaciones": {},
@@ -120,24 +148,50 @@ def evaluar_en_simulador(solucion, semilla, datos):
     """Ejecuta una configuracion en una replica real y reproducible."""
     if type(semilla) is not int or semilla < 1:
         raise ValueError("La semilla/numero de replica debe ser un entero positivo.")
+    fabrica = modalidad_motor(datos)
     raiz = Path(datos["raiz"])
     catalogos = datos["catalogos"]
-    configuracion = ConfiguracionInicial(dict(solucion))
+    configuracion = ConfiguracionInicial(dict(solucion),
+                                         flota_total=datos.get("flota", FLOTA_TOTAL))
     configuracion.validar(catalogos)
 
     realizaciones = datos["realizaciones"]
     if semilla not in realizaciones:
         realizaciones[semilla] = preparar_replica(
-            raiz, ESCENARIO_HEURISTICA, semilla,
+            raiz, datos.get("escenario", ESCENARIO_HEURISTICA), semilla,
             semilla_maestra=datos.get("semilla_maestra", 42),
         )
+    capturar_vecindad = semilla in datos.get("semillas_diagnostico_vecindad", ())
+    contextos = []
+    def fabrica_con_diagnostico(contexto):
+        contextos.append(contexto)
+        return fabrica(contexto)
     resultado = ejecutar_replica(
-        raiz, realizaciones[semilla], configuracion, crear_motor,
-        version_motor=VERSION_MOTOR,
+        raiz, realizaciones[semilla], configuracion, fabrica_con_diagnostico if capturar_vecindad else fabrica,
+        version_motor=version_motor(datos),
     )
-    kpis = calcular_kpis(list(resultado.registros), catalogos)
+    if capturar_vecindad:
+        from Heuristica.vecindad_simulada import clave_solucion, resumir_replica
+        datos.setdefault("replicas_vecindad", {})[clave_solucion(solucion), semilla] = resumir_replica(
+            resultado, contextos[0].estado, datos)
+    kpis = kpis_a_estandar(calcular_kpis(list(resultado.registros), catalogos),
+                           resultado.registros, catalogos)
+    disponibilidad = indicadores_disponibilidad(
+        resultado.disponibilidad, catalogos, set(catalogos.bloques),
+    )
+    if disponibilidad:
+        kpis["sin_disponibles_pct"] = disponibilidad[
+            "sin_disponibles_pct", "flota", "porcentaje"
+        ]
+        kpis["tiempo_alerta_pct"] = disponibilidad[
+            "tiempo_estado_pct", "Alerta", "porcentaje"
+        ]
+        kpis["tiempo_critico_pct"] = disponibilidad[
+            "tiempo_estado_pct", "Crítico", "porcentaje"
+        ]
     if datos.get("capturar_detalle_validacion", False):
         from Simulador.etapa_10.estadisticas import indicadores_replica
         clave = (tuple(sorted(solucion.items())), semilla)
         datos.setdefault("detalle_validacion", {})[clave] = indicadores_replica(resultado, catalogos)
-    return kpis_a_estandar(kpis, resultado.registros, catalogos)
+        datos.setdefault("disponibilidad_validacion", {})[clave] = resultado.disponibilidad
+    return kpis

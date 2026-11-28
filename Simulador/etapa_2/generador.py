@@ -1,7 +1,7 @@
 """Generador de demanda exogena para una jornada o un bloque."""
 import csv
 import random
-from math import isclose
+from math import isclose, isfinite
 from pathlib import Path
 
 from Simulador.etapa_1.modelos import Catalogos, Escenario, Llamado, Punto
@@ -37,14 +37,15 @@ def _sortear_categorico(rng: random.Random, distribucion: tuple[tuple[str, float
 
 
 class GeneradorDemanda:
-    def __init__(self, catalogos: Catalogos, raiz: str | Path, escenario: Escenario):
+    def __init__(self, catalogos: Catalogos, raiz: str | Path, escenario: Escenario,
+                 *, factor_demanda: float = 1.0):
         self.catalogos = catalogos
         self.raiz = Path(raiz)
         self.escenario = escenario
         self.rng = random.Random(escenario.semilla)
         parametros = self.raiz / "Simulador" / "parametros"
         self.lambdas = {
-            int(fila["bloque_id"]): float(fila["lambda_poisson"])
+            int(fila["bloque_id"]): float(fila["lambda_poisson"]) * factor_demanda
             for fila in _leer_csv(parametros, "bloques.csv")
         }
         self.probabilidades_zona = _distribucion(
@@ -58,8 +59,8 @@ class GeneradorDemanda:
     def _validar_parametros(self) -> None:
         if set(self.lambdas) != set(self.catalogos.bloques):
             raise ValueError("Los lambdas no cubren exactamente los bloques del catalogo.")
-        if any(valor <= 0 for valor in self.lambdas.values()):
-            raise ValueError("Los lambdas Poisson deben ser positivos.")
+        if any(not isfinite(valor) or valor <= 0 for valor in self.lambdas.values()):
+            raise ValueError("Los lambdas Poisson deben ser finitos y positivos.")
         zonas = {zona for zona, _ in self.probabilidades_zona}
         prioridades = {prioridad for prioridad, _ in self.probabilidades_prioridad}
         if zonas != set(self.catalogos.zonas):

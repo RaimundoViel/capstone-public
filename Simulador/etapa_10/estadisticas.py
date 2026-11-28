@@ -5,6 +5,7 @@ from statistics import mean, stdev
 
 from Simulador.etapa_9 import calcular_kpis
 from .modelos import Estimacion, ResumenIndicador
+from .diagnostico import indicadores_espera, indicadores_disponibilidad
 
 
 @lru_cache(maxsize=128)
@@ -61,6 +62,10 @@ def indicadores_replica(resultado, catalogos):
             k.porcentaje_llamadas_con_espera_recurso if k else None)
         valores[ambito, "kpi_06", "zonas_con_demanda", "porcentaje"] = (
             k.porcentaje_zonas_cobertura_adecuada if k else None)
+        extra = indicadores_espera(registros, resultado.retenciones, catalogos)
+        bloques = set(catalogos.bloques) if ambito == "jornada" else {int(ambito.split("_")[1])}
+        extra.update(indicadores_disponibilidad(resultado.disponibilidad, catalogos, bloques))
+        valores.update({(ambito, *clave): valor for clave, valor in extra.items()})
     return valores
 
 
@@ -72,7 +77,7 @@ def resumir_resultados(resultados, catalogos, confianza: float = 0.95):
     if len(claves) != len(set(claves)):
         raise ValueError("Hay replicas duplicadas; no son observaciones independientes.")
     versiones = {(r.configuracion, r.realizacion.huellas_parametros, r.huellas_codigo,
-                  r.version_motor, r.realizacion.semilla_maestra) for r in resultados}
+                  r.version_motor, r.realizacion.semilla_maestra, r.retencion_estrategica) for r in resultados}
     if len(versiones) != 1:
         raise ValueError("Resumir por separado configuraciones, parametros, motores o semillas maestras distintos.")
     huellas = dict(resultados[0].realizacion.huellas_parametros)

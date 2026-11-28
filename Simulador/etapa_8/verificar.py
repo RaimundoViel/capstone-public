@@ -27,7 +27,7 @@ def verificar_estado(estado, catalogos, configuracion, *, cerrado=False):
     _exigir(isfinite(estado.minuto_actual) and estado.minuto_actual >= 0, "Reloj inválido.")
     esperada = {b: configuracion.ambulancias_por_base[b] for b in configuracion.bases_activas}
     real = Counter(u.ambulancia.base_inicial for u in estado.ambulancias.values())
-    _exigir(len(estado.ambulancias) == 140 and dict(real) == esperada,
+    _exigir(len(estado.ambulancias) == configuracion.flota_total and dict(real) == esperada,
             "Flota: cantidad o asignación inicial incompatible.")
     _exigir(len(estado.cola) == len(set(estado.cola)), "Cola: identificadores duplicados.")
     pendientes = {i for i, a in estado.atenciones.items() if a.estado == EL.EN_COLA}
@@ -74,6 +74,39 @@ def verificar_jornada(resultado, catalogos, configuracion):
     """Verifica hitos, viajes, transiciones, precedencia y conteos temporales."""
     estado = resultado.estado
     verificar_estado(estado, catalogos, configuracion, cerrado=True)
+    eventos_retencion = []
+    for i, a in estado.atenciones.items():
+        if a.inicio_retencion_min is None:
+            _exigir(all(v is None for v in (a.fin_retencion_min, a.vencimiento_retencion_min,
+                    a.estado_inicio_retencion, a.motivo_retencion, a.motivo_fin_retencion)),
+                    f"Retención {i}: episodio incompleto.")
+            continue
+        _exigir(resultado.retencion_estrategica and catalogos.prioridades[a.llamado.prioridad_id].rango >= 4,
+                f"Retención {i}: política desactivada o prioridad urgente.")
+        _exigir(a.estado_inicio_retencion in ("Alerta", "Crítico"), f"Retención {i}: estado inválido.")
+        rango = catalogos.prioridades[a.llamado.prioridad_id].rango
+        tope = {"Alerta": (3, 6), "Crítico": (6, 12)}[a.estado_inicio_retencion][rango - 4]
+        _exigir(all(v is not None and isfinite(v) for v in
+                    (a.inicio_retencion_min, a.fin_retencion_min, a.vencimiento_retencion_min))
+                and a.llamado.recepcion_min <= a.inicio_retencion_min <= a.fin_retencion_min <= a.despacho_min
+                and a.fin_retencion_min <= a.vencimiento_retencion_min
+                and _igual(a.vencimiento_retencion_min - a.inicio_retencion_min, tope),
+                f"Retención {i}: tiempos o tope incompatibles.")
+        _exigir(a.motivo_retencion in ("reserva_global", "reserva_local", "cola_urgente")
+                and a.motivo_fin_retencion in ("tope", "sin_recurso", "cesa_proteccion"),
+                f"Retención {i}: motivo desconocido.")
+        if a.motivo_fin_retencion == "tope":
+            _exigir(a.fin_retencion_min == a.vencimiento_retencion_min, f"Retención {i}: vencimiento incorrecto.")
+        eventos_retencion.extend((("inicio_retencion", a.inicio_retencion_min, i),
+                                  ("fin_retencion", a.fin_retencion_min, i)))
+    _exigir(sorted(eventos_retencion) == sorted(resultado.eventos_retencion),
+            "Retención: registros faltantes o duplicados.")
+
+    def retenido(i, minuto, *, precedencia=False):
+        a = estado.atenciones[i]
+        return (a.inicio_retencion_min is not None and a.inicio_retencion_min <= minuto
+                and (minuto < a.fin_retencion_min or
+                     (precedencia and minuto == a.fin_retencion_min and a.motivo_fin_retencion == "sin_recurso")))
     tipos = ("recepcion", "despacho", "inicio_escena", "salida_destino",
              "llegada_destino", "fin_entrega", "inicio_retorno")
     por_atencion = defaultdict(list)
@@ -121,6 +154,8 @@ def verificar_jornada(resultado, catalogos, configuracion):
                                ("retorno", a.inicio_retorno_min, cierre)):
             viaje = resultado.viajes.get((i, fase))
             _exigir(viaje is not None, f"Viaje {i}/{fase}: ausente.")
+            _exigir(viaje.ruta.orientacion == "HV",
+                    f"Viaje {i}/{fase}: orientación distinta de HV fija.")
             _exigir(viaje.inicio_min == ini, f"Viaje {i}/{fase}: inicio incorrecto.")
             bloque = catalogos.bloque_en(ini) if fase == "retorno" else l.bloque_recepcion
             multiplicador = 1 if fase == "retorno" else prioridad.multiplicador_velocidad
@@ -174,7 +209,8 @@ def verificar_jornada(resultado, catalogos, configuracion):
             if e.tipo == "despacho":
                 _exigir(not any(x.tipo in ("recepcion", "fin_entrega", "llegada_base") for x in grupo[n + 1:]),
                         f"Despacho {i}: anterior a recepciones o disponibilidades simultáneas.")
-                _exigir(pendientes and i == min(pendientes, key=clave), f"Despacho {i}: precedencia incorrecta.")
+                elegibles = {p for p in pendientes if not retenido(p, minuto, precedencia=True)}
+                _exigir(elegibles and i == min(elegibles, key=clave), f"Despacho {i}: precedencia incorrecta.")
                 pendientes.remove(i)
                 _exigir(u not in dueños, f"Despacho {i}: unidad {u} ya asignada.")
                 if u in interrupciones:
@@ -196,7 +232,8 @@ def verificar_jornada(resultado, catalogos, configuracion):
             if e.tipo == "interrupcion_retorno":
                 interrupciones[u] = (minuto, e.posicion)
         disponibles = sum(f in (EU.DISPONIBLE, EU.RETORNANDO) for f in fases.values())
-        _exigir(not pendientes or disponibles == 0, "Cola esperando con recursos disponibles.")
+        _exigir(not pendientes or disponibles == 0 or all(retenido(i, minuto) for i in pendientes),
+                "Cola esperando con recursos disponibles sin retención vigente.")
         posteriores[minuto] = (len(pendientes), disponibles)
     _exigir(not pendientes and not dueños and not interrupciones, "Reconstrucción termina con pendientes.")
     historial = {}
@@ -204,15 +241,17 @@ def verificar_jornada(resultado, catalogos, configuracion):
     for h in resultado.historial:
         _exigir(isfinite(h.minuto) and anterior <= h.minuto <= estado.minuto_actual
                 and type(h.pendientes) is int and 0 <= h.pendientes <= len(estado.atenciones)
-                and type(h.disponibles) is int and 0 <= h.disponibles <= 140,
+                and type(h.disponibles) is int and 0 <= h.disponibles <= configuracion.flota_total,
                 "Historial: tiempos o conteos inválidos.")
         anterior = h.minuto
         historial[h.minuto] = (h.pendientes, h.disponibles)
     _exigir(resultado.historial and resultado.historial[0].minuto == 0
-            and resultado.historial[0].pendientes == 0 and resultado.historial[0].disponibles == 140,
+            and resultado.historial[0].pendientes == 0
+            and resultado.historial[0].disponibles == configuracion.flota_total,
             "Historial: falta estado inicial.")
     for t, conteos in posteriores.items():
         _exigir(historial.get(t) == conteos, f"Historial: conteos incompatibles en minuto {t}.")
-    _exigir(historial.get(estado.minuto_actual) == (0, 140), "Historial: cierre incorrecto.")
-    return InformeVerificacion(140, len(estado.atenciones), len(resultado.registros),
+    _exigir(historial.get(estado.minuto_actual) == (0, configuracion.flota_total),
+            "Historial: cierre incorrecto.")
+    return InformeVerificacion(configuracion.flota_total, len(estado.atenciones), len(resultado.registros),
         sum(a.interrupcion_retorno_min is not None for a in estado.atenciones.values()), estado.minuto_actual)

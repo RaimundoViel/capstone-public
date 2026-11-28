@@ -51,7 +51,8 @@ def adaptar_resultado_jornada(resultado: ResultadoJornada, catalogos: Catalogos)
                 or cierre > estado.minuto_actual):
             raise ValueError(f"Atención incompleta o hitos incompatibles: {identificador}.")
         registros.append(RegistroAtencion(identificador, a.llamado.prioridad_id,
-            a.llamado.zona_id, a.llamado.recepcion_min, a.despacho_min, a.llegada_escena_min))
+            a.llamado.zona_id, a.llamado.recepcion_min, a.despacho_min, a.llegada_escena_min,
+            a.espera_recurso_min, a.retencion_min))
         marcas[identificador] = tiempos
     kpis = calcular_kpis(registros, catalogos)
     clinicos, internos, vistos = [], [], set()
@@ -114,4 +115,14 @@ def exportar_resultado_jornada(resultado: ResultadoJornada, catalogos: Catalogos
             escritor = csv.DictWriter(archivo, fieldnames=columnas)
             escritor.writeheader()
             escritor.writerows(filas)
+    columnas = ["atencion_id", "retencion_estrategica", "inicio_retencion_min", "fin_retencion_min",
+                "vencimiento_retencion_min", "estado_inicio_retencion", "motivo_retencion",
+                "motivo_fin_retencion", "retencion_min", "espera_recurso_min"]
+    with (Path(carpeta) / "esperas_atenciones.csv").open("w", encoding="utf-8", newline="") as archivo:
+        escritor = csv.DictWriter(archivo, fieldnames=columnas)
+        escritor.writeheader()
+        for i, a in resultado.estado.atenciones.items():
+            fila = {k: getattr(a, k) for k in columnas[2:]}
+            fila.update(atencion_id=i, retencion_estrategica=resultado.retencion_estrategica)
+            escritor.writerow(fila)
     return informe

@@ -12,6 +12,7 @@ class RegistroAtencion:
     despacho_min: float
     llegada_escena_min: float
     espera_recurso_min: float | None = None
+    retencion_min: float = 0.0
 
     def __post_init__(self):
         if not self.atencion_id:
@@ -28,6 +29,8 @@ class RegistroAtencion:
         if self.espera_recurso_min is not None:
             if not isfinite(self.espera_recurso_min) or self.espera_recurso_min < 0:
                 raise ValueError("espera_recurso_min debe ser finita y no negativa.")
+        if not isfinite(self.retencion_min) or self.retencion_min < 0:
+            raise ValueError("retencion_min debe ser finita y no negativa.")
 
     @property
     def respuesta_min(self) -> float:
@@ -37,7 +40,7 @@ class RegistroAtencion:
     def espera_recurso(self) -> float:
         if self.espera_recurso_min is not None:
             return self.espera_recurso_min
-        return self.despacho_min - self.recepcion_min
+        return self.despacho_min - self.recepcion_min - self.retencion_min
 
 
 @dataclass(frozen=True)

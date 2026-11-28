@@ -7,17 +7,21 @@ from Simulador.etapa_4 import Viaje
 from Simulador.etapa_5 import AgendaEventos
 from Simulador.etapa_6 import GestorFlota
 from .cola import GestorCola
+from .retencion import PoliticaRetencion
 from .modelos import RegistroEvento, EstadoTemporal, ResultadoJornada
 
 
 class MotorJornada:
-    def __init__(self, catalogos, configuracion, viajes, duraciones):
+    def __init__(self, catalogos, configuracion, viajes, duraciones, *, retencion_estrategica=False):
         self.flota = GestorFlota(catalogos, configuracion, viajes)
         self.cola = GestorCola(self.flota)
         self.catalogos = catalogos
         self.configuracion = configuracion
         self.viajes = viajes
         self.duraciones = duraciones
+        if type(retencion_estrategica) is not bool:
+            raise ValueError("retencion_estrategica debe ser booleana.")
+        self.politica = PoliticaRetencion() if retencion_estrategica else None
         self._ejecutado = False
 
     def ejecutar(self, llamados, escenario) -> ResultadoJornada:
@@ -42,6 +46,15 @@ class MotorJornada:
         agenda = AgendaEventos()
         registros, historial = [], []
         tramos, sorteos, destinos = {}, {}, {}
+        eventos_retencion = []
+        cambio_programado = None
+
+        def notificar(tipo, a):
+            eventos_retencion.append((tipo, estado.minuto_actual, a.llamado.id))
+            if tipo == "inicio_retencion":
+                agenda.programar(a.vencimiento_retencion_min, "vence_retencion", a.llamado.id)
+            else:
+                agenda.cancelar("vence_retencion", a.llamado.id)
 
         def instantanea():
             historial.append(EstadoTemporal(estado.minuto_actual, len(estado.cola),
@@ -75,11 +88,16 @@ class MotorJornada:
             return fin
 
         def manejar(evento):
+            nonlocal cambio_programado
             if (evento.tipo == "llegada_base"
                     and estado.atenciones[evento.entidad_id].interrupcion_retorno_min is not None):
                 return  # Protección adicional frente a una llegada invalidada.
             estado.minuto_actual = evento.minuto
             identificador, t = evento.entidad_id, evento.minuto
+            if evento.tipo in ("vence_retencion", "cambio_bloque"):
+                if evento.tipo == "cambio_bloque":
+                    cambio_programado = None
+                return
             if evento.tipo == "recepcion":
                 self.cola.recibir(estado, entradas[identificador])
                 registrar("recepcion", estado.atenciones[identificador], 1)
@@ -134,7 +152,7 @@ class MotorJornada:
         while agenda:
             agenda.procesar_instante(manejar)
             # Barrera temporal: ya entraron TODAS las llegadas y disponibilidades.
-            for despacho in self.cola.despachar_pendientes(estado):
+            for despacho in self.cola.despachar_pendientes(estado, self.politica, notificar):
                 if despacho.retorno_interrumpido_id is not None:
                     anterior = despacho.retorno_interrumpido_id
                     agenda.cancelar("llegada_base", anterior)
@@ -142,6 +160,18 @@ class MotorJornada:
                 tramos[despacho.llamado_id, "paciente"] = despacho.viaje
                 registrar("despacho", estado.atenciones[despacho.llamado_id], 2)
                 programar(despacho.viaje.fin_min, "inicio_escena", despacho.llamado_id)
+            if self.politica is not None:
+                if not estado.cola and cambio_programado is not None:
+                    agenda.cancelar("cambio_bloque", "sistema")
+                    cambio_programado = None
+                if estado.cola and cambio_programado is None:
+                    siguiente = min((b.inicio_min for b in self.catalogos.bloques.values()
+                                     if b.inicio_min > estado.minuto_actual), default=None)
+                    if siguiente is not None:
+                        programar(siguiente, "cambio_bloque", "sistema")
+                        cambio_programado = siguiente
+                if historial[-1].minuto != estado.minuto_actual:
+                    instantanea()
         if estado.cola or any(u.estado != EU.DISPONIBLE or u.retorno is not None
                               or u.llamado_id is not None
                               or u.posicion != self.catalogos.bases[u.ambulancia.base_inicial].posicion
@@ -150,4 +180,5 @@ class MotorJornada:
         # Incluye el intervalo ocioso final de la ventana de admisión, incluso sin demanda.
         estado.minuto_actual = max(1080, estado.minuto_actual)
         instantanea()
-        return ResultadoJornada(estado, tuple(registros), tuple(historial), tramos, sorteos)
+        return ResultadoJornada(estado, tuple(registros), tuple(historial), tramos, sorteos,
+                                self.politica is not None, tuple(eventos_retencion))

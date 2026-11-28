@@ -1,5 +1,5 @@
 """Construcción de una réplica vacía; todavía no hay motor de eventos."""
-from .configuracion import ConfiguracionInicial, FLOTA_TOTAL
+from .configuracion import ConfiguracionInicial
 from .modelos import Ambulancia, Catalogos, Escenario, EstadoSistema, EstadoUnidad
 
 
@@ -23,8 +23,8 @@ def verificar_estado_inicial(estado, catalogos, configuracion) -> None:
     """Control de conservación y localización, exclusivamente al inicio."""
     from collections import Counter
     configuracion.validar(catalogos)
-    if len(estado.ambulancias) != FLOTA_TOTAL:
-        raise ValueError("La flota inicial no contiene 140 unidades.")
+    if len(estado.ambulancias) != configuracion.flota_total:
+        raise ValueError(f"La flota inicial no contiene {configuracion.flota_total} unidades.")
     if estado.minuto_actual != 0 or estado.cola or estado.atenciones:
         raise ValueError("La réplica debe comenzar a las 06:00, sin pendientes.")
     asignacion = Counter()

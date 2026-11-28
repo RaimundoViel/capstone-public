@@ -1,0 +1,16 @@
+{
+  "primera": "config_003",
+  "mas_distinta": "config_004",
+  "seleccionada": "config_003",
+  "diferencia_alternativa_menos_primera": {
+    "replicas_totales": 100,
+    "replicas_con_datos": 100,
+    "media": 0.03570047221973212,
+    "desviacion": 0.7599910732244386,
+    "error_estandar": 0.07599910732244386,
+    "margen": 0.15079871704872075,
+    "ic_inferior": -0.11509824482898863,
+    "ic_superior": 0.18649918926845288,
+    "confianza": 0.95
+  }
+}

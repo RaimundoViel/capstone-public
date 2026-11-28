@@ -1,79 +1,81 @@
-# capstone-public
-
 # Capstone
 
-## Uso del programa
+## Preparación
 
-### 1. Clonar el repositorio
-
+Clona el repositorio y entra en su directorio:
 ```bash
 git clone https://github.com/RaimundoViel/capstone-public.git
 cd capstone-public
 ```
 
-### 2. Crear el entorno virtual
-
+Desde la raíz, crea y activa un entorno virtual. En Linux o WSL:
 ```bash
 python3 -m venv .venv
-```
-
-### 3. Activar el entorno virtual
-
-En Linux o WSL:
-
-```bash
 source .venv/bin/activate
 ```
 
-En Windows (PowerShell):
-
+En Windows PowerShell:
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Instalar las dependencias
-
+Instala las dependencias:
 ```bash
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 5. Ejecutar el programa
+## Ejecutar
 
-Desde la raíz del proyecto:
+Todos los comandos siguientes se ejecutan desde la raíz, con el entorno virtual
+activado.
+
+### Simular una jornada
+
+Ejecuta una réplica del simulador con la configuración del caso base:
+```bash
+python -B -m Simulador.etapa_10 --replicas 1 --config Heuristica/caso_base.json
+```
+
+Esto simula una jornada completa; la salida se crea en una carpeta nueva bajo
+`Simulador/etapa_10/output/`. El motor usa retención y rutas HV por defecto.
+
+### Ejecutar la heurística
+
+Ejecuta la búsqueda con retención y su validación final:
+```bash
+python -u -m Heuristica.heuristica_ambulancias --retencion
+```
+
+La heurística puede tardar: por defecto realiza hasta 500 iteraciones y valida
+con 100 réplicas. Para omitir la validación final:
+```bash
+python -u -m Heuristica.heuristica_ambulancias --retencion --sin-validacion
+```
+
+Para fijar la semilla de la búsqueda (no las semillas del simulador):
+```bash
+python -u -m Heuristica.heuristica_ambulancias --retencion --seed 42
+```
+
+Cada ejecución guarda sus resultados en una nueva carpeta bajo `Resultados/`.
+Consulta las opciones disponibles y la documentación detallada:
 
 ```bash
-python -B -m Heuristica.heuristica_ambulancias
+python -m Heuristica.heuristica_ambulancias --help
+python -m Simulador.etapa_10 --help
 ```
 
-### 6. Ejecutar con una semilla específica
+- [Documentación del simulador (etapa 10)](Simulador/etapa_10/README.md)
+- [Resultados y opciones de la heurística](Heuristica/RESULTADOS.md)
 
-```bash
-python -B -m Heuristica.heuristica_ambulancias --semilla 42
-```
-
-### 7. Ejecutar con una configuración personalizada
-
-```bash
-python -B -m Heuristica.heuristica_ambulancias --config ruta/a/config.json
-```
-
-### 8. Consultar los argumentos disponibles
-
-```bash
-python -B -m Heuristica.heuristica_ambulancias --help
-```
-
-### 9. Desactivar el entorno virtual
-
+Para salir del entorno virtual:
 ```bash
 deactivate
 ```
 
-### 10. Actualizar el repositorio
-
-Para descargar los últimos cambios desde GitHub:
-
+Para actualizar el repositorio:
 ```bash
 git pull
 ```

@@ -1,0 +1,41 @@
+{
+  "version_esquema": 1,
+  "reglas": "Simulador/etapa 0.md",
+  "fuentes_sha256": {
+    "Simulador/etapa 0.md": "8f2b8df9207e06980b6d808c5f9f5c3b2c012436dee1067186118124f270387c",
+    "info/01_infraestructura.xlsx": "379ec541a7cf434e492ac7522e857e429372ab3073a4677f4b40642c70500407",
+    "info/03_congestion.xlsx": "a8eb396817bfc2e0c386425255ccdd74f117e24a88d252dcf77347ffd28b17e9",
+    "Codigo/VA_Prioridad y ubicación en zona/05_distribuciones_parametrizadas_actualizado.csv": "eedd90ecd79c9b78a14eb17dd729ecbe263d6f038f7e52c6f21f425da51bf3cf",
+    "info/02_operacion.xlsx": "a3768e2e2736a6a4deaf20e0e90935d57361414486e5a7bde3d387eadf6fb874",
+    "Codigo/VA_Cantidad y Zona/VA_Cantidad/ajuste_distribucion.ipynb": "469eb66713ac1e13f8ff22b9f78df2f918ee3245096e5fb0214e661a6fcb88ca",
+    "Codigo/VA_Cantidad y Zona/VA_zona/ajuste_probabilidad.ipynb": "d12e310bd56702ad2497974b2fddb8d4ce1a0beb058410ab724f53af0ce9b408",
+    "Codigo/VA_Cantidad y Zona/VA_zona/generar_anexo.py": "d10468fe3eba060dfdf0a32632553ed12f89b7fcd2f4be50d3aebee0c26d8c34",
+    "Codigo/VA_Cantidad y Zona/VA_zona/anexo_zona.tex": "afe89ef01fb3e136d866b7e9245aae9d8e52a393666416f176fa8cb49744cb0a",
+    "Codigo/VA_tiempo en escena y tiempo en base/Resultados tiempo en escena": "e0eb18b7445f05df8d31be02fc5d9490481ca85966c51bcb551729dcaca64428",
+    "Codigo/VA_tiempo en escena y tiempo en base/Resultados tiempo base de entrega": "43615b45544abc7f430cfba1a8292ef411ecb18755bd4e6098fa240840666b54",
+    "Codigo/VA_tiempo en escena y tiempo en base/analisis_tiempo_base_de_entrega.ipynb": "7732b465fd5bbe4b77a5a219a43c34b6b39ce507cd81017b4809ad3298bede95"
+  },
+  "archivos_sha256": {
+    "bases.csv": "cebba2002202c709ad70949253da3f19779abea4abb4c9758880ad41f844e407",
+    "bloques.csv": "8f477a9d35ff0b8d6687b85e49bba538521cff24423848f38084e44354361ce2",
+    "configuracion_observada.csv": "cbe8e6b7d7f860830bc88e70be3fff1f7f7a685c729f5813dbab49049df95c86",
+    "congestion.csv": "e5ffdc28bd18935ca3befd58288e5690026f7061c72725d754f62479193d4787",
+    "constantes.json": "e72b2b07046d22ca64a6e70252d27ea539bea337afe91449c8c83cce3490e540",
+    "hospitales.csv": "db7d8b04175b1ad058fc32de20b16d12f0d79267c4b1dbaabfb174aad5e66c46",
+    "macrozonas.csv": "b903604ad93afffe0f2a6af4cd5501fc995aecd62314cdb55a830a8c48194318",
+    "prioridades.csv": "c860ab01570c405c43a3dd791c5e2fe9c0cb29dafba7d37f3021dc810620eff5",
+    "probabilidades_zona.csv": "366a78451b9a87337c7f9164192354c955bd2e4f45777ff3641ec3a88ca55d8f",
+    "tiempo_entrega.csv": "9ca6bec95ad2ccd3b52bd77625180d736242828e15deff294cb6779eedb17005",
+    "tiempo_escena.csv": "b514014d3f0938e44cc17a0090f9df6d89c8d93c516745460916fcea60af1b3a",
+    "zonas.csv": "4df4e7248cce8ad8ea23f4bd49d91f56d6d3dedb38d36ec087ee4142d0bf6df9"
+  },
+  "controles_exportacion": {
+    "escena_coincide_exactamente_etapa_0": true,
+    "entrega_coincide_exactamente_etapa_0": true,
+    "filas_zona_contrastadas_con_salida_notebook": 20,
+    "diferencia_maxima_geometria_csv_km": 4.444444812179427e-09,
+    "estimacion_poisson_dias": 48,
+    "muestra_zona_prioridad_dias": 60,
+    "reestimaciones_ejecutadas": 0
+  }
+}

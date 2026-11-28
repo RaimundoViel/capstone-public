@@ -10,6 +10,8 @@ from .modelos import Ruta, Segmento, Viaje
 
 
 class CalculadorViajes:
+    regla_rutas = "HV_fija"
+
     def __init__(self, catalogos: Catalogos, raiz: str | Path):
         self.catalogos = catalogos
         self.geometria = Geometria(catalogos)
@@ -57,10 +59,12 @@ class CalculadorViajes:
 
     def calcular(self, origen: Punto, destino: Punto, bloque_id: int,
                  multiplicador: float) -> Ruta:
-        """Menor tiempo entre HV/VH; empate exacto por identificador (HV primero)."""
-        rutas = (self.calcular_ruta(origen, destino, bloque_id, multiplicador, sentido)
-                 for sentido in ("HV", "VH"))
-        return min(rutas, key=lambda r: (r.duracion_min, r.orientacion))
+        """Ruta operacional horizontal y luego vertical, incluso si VH es más rápida.
+
+        La misma regla alimenta ETA, selección de destino y posición en retorno.
+        calcular_ruta conserva VH como alternativa explícita para diagnósticos.
+        """
+        return self.calcular_ruta(origen, destino, bloque_id, multiplicador, "HV")
 
     def calcular_atencion(self, origen: Punto, destino: Punto, llamado: Llamado) -> Ruta:
         """Usar tanto para ETA al paciente como para traslado al destino."""

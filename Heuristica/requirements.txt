@@ -1,0 +1,5 @@
+# Entorno comprobado con Python 3.11.9. Dependencias de ejecución de la heurística.
+numpy==2.1.3
+scipy==1.14.1
+# Base de zonas horarias para America/Santiago, necesaria también en Windows.
+tzdata==2025.2

@@ -1,3 +1,5 @@
+> **Ampliación del 9 de noviembre de 2026:** se agregó una política opcional de retención estratégica. Las exclusiones de retención que siguen describen la modalidad original, que continúa disponible por defecto. Para la modalidad activada prevalecen las reglas de [retención](etapa_7/RETENCION.md).
+
 # Etapa 0 — Especificación conceptual del simulador
 
 Actualizado: 2 de octubre de 2026. Estado: etapa 0 cerrada para la primera versión; reglas operacionales, parámetros de demanda, escena y entrega e independencia condicional definidos. T1–T4 están resueltos. Esta etapa no implementa el simulador.
@@ -91,7 +93,7 @@ Los horarios están documentados. La convención semiabierta fue aceptada: por e
 - No hay retención estratégica, reservas globales o locales ni topes de retención. El radio de 7 km no restringe el despacho.
 - Si no hay unidad disponible, el llamado espera en cola. No se interrumpe una atención clínica; el retorno sí puede interrumpirse para atender cualquier prioridad.
 - Se evalúa la cola al llegar un llamado y cuando una unidad queda disponible, asignando recursos sucesivamente mientras existan pendientes y unidades elegibles.
-- La ambulancia seleccionada es la disponible con menor ETA al paciente en toda la ciudad. El ETA compara las rutas HV/VH con la fórmula de la sección 6 y el bloque de recepción del llamado.
+- La ambulancia seleccionada es la disponible con menor ETA al paciente en toda la ciudad. El ETA usa la ruta HV fija con la fórmula de la sección 6 y el bloque de recepción del llamado.
 - P1–P3 se trasladan al hospital de menor tiempo de viaje entre los hospitales del catálogo.
 - P4–P5 se trasladan a la base activa de menor tiempo de viaje entre las activadas por la configuración inicial.
 - El hospital o base de destino se elige **al terminar la escena**, usando la congestión del bloque de recepción del llamado para comparar los tiempos. Entonces se programa el traslado.
@@ -363,7 +365,9 @@ Confirmado por los archivos: distancia Manhattan; velocidad base 50 km/h; límit
 | P4 | 0,9 | 18 min | Base activa |
 | P5 | 0,8 | 21 min | Base activa |
 
-Los límites de velocidad son comunes; lo que cambia por prioridad es el multiplicador. Se comparan únicamente las dos rutas Manhattan canónicas: **HV** (horizontal y luego vertical) y **VH** (vertical y luego horizontal). Se elige la de menor tiempo calculado. Esta regla se aplica a los viajes al paciente, al destino y de retorno; no se busca entre todas las rutas Manhattan posibles.
+Los límites de velocidad son comunes; lo que cambia por prioridad es el multiplicador. Se utiliza la ruta Manhattan **HV fija** (horizontal y luego vertical) para evaluar ETA, viajar al paciente, elegir y viajar al destino, y retornar. No se selecciona VH aunque resulte más rápida. `calcular_ruta` conserva ambas orientaciones para diagnósticos explícitos.
+
+Actualización del 11 de noviembre de 2026 autorizada por el usuario: esta regla reemplaza el mínimo HV/VH utilizado en las corridas anteriores. La [auditoría de viajes y retornos](../Validacion_Simulador/resultados/pareado_60_dias/auditoria_viajes_retornos/INFORME.md) respalda HV con orígenes históricos y posiciones de retorno. Su efecto sobre KPIs operacionales se evaluará en un piloto de 60 días × 5 réplicas; no se presupone una mejora de todos los segmentos. Se conservan bloque de recepción, velocidades, congestión, duraciones y retención. Las corridas anteriores preservan sus resultados y hashes de la versión previa.
 
 La fórmula confirmada para cada ruta es:
 
@@ -384,7 +388,7 @@ Las decisiones P1–P9 fueron resueltas y confirmadas por el usuario e incorpora
 
 | ID | Decisión confirmada |
 |---|---|
-| P1 | Comparar solo HV/VH; congestión ponderada por distancia y un único clip de velocidad por ruta. |
+| P1 | HV fija; congestión ponderada por distancia y un único clip de velocidad por ruta. |
 | P2 | Fijar el bloque al recibir el llamado; ambos viajes de atención usan ese bloque. |
 | P3 | Retorno con multiplicador 1, límites 22–80 y congestión del bloque de inicio del retorno, sin cambios durante el viaje. |
 | P4 | Cerrar ingresos a las 24:00 y completar pendientes, atenciones y retornos. Mantener bloque calendario 5 después de medianoche, sin sobrescribir referencias ya fijadas. |

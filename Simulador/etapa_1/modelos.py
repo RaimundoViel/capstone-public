@@ -176,6 +176,26 @@ class Atencion:
     bloque_retorno: int | None = None
     fin_retorno_min: float | None = None
     interrupcion_retorno_min: float | None = None
+    inicio_retencion_min: float | None = None
+    fin_retencion_min: float | None = None
+    vencimiento_retencion_min: float | None = None
+    estado_inicio_retencion: str | None = None
+    motivo_retencion: str | None = None
+    motivo_fin_retencion: str | None = None
+
+    @property
+    def retencion_min(self):
+        if self.inicio_retencion_min is None:
+            return 0.0
+        if self.fin_retencion_min is None:
+            raise ValueError("Retención todavía abierta.")
+        return self.fin_retencion_min - self.inicio_retencion_min
+
+    @property
+    def espera_recurso_min(self):
+        if self.despacho_min is None:
+            raise ValueError("Atención todavía pendiente.")
+        return max(0.0, self.despacho_min - self.llamado.recepcion_min - self.retencion_min)
 
 
 @dataclass(frozen=True)

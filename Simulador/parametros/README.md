@@ -1,3 +1,5 @@
+> **Actualización:** `retencion.json` incorpora los umbrales, reservas, radio y topes originales para la política opcional. No modifica los parámetros estadísticos ni la modalidad sin retención. Véase [retención](../etapa_7/RETENCION.md).
+
 # Parámetros de ejecución del simulador
 
 **`Simulador/etapa 0.md` es la fuente autoritativa de las reglas del simulador y `Simulador/parametros/` es la fuente autoritativa de los parámetros de ejecución.**

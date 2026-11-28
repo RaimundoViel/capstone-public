@@ -22,13 +22,29 @@ class GestorCola:
                     llamado.recepcion_min, llamado.id)
         return tuple(sorted(estado.cola, key=clave))
 
-    def despachar_pendientes(self, estado):
+    def despachar_pendientes(self, estado, politica=None, notificar=None):
         """Devuelve despachos; solo retira de la cola asignaciones exitosas."""
         despachos = []
+        unidades = ([u for u in estado.ambulancias.values() if u.disponible]
+                    if politica is not None else None)
         for identificador in self.ordenados(estado):
+            if unidades == []:
+                break
+            if politica is not None and not politica.evaluar(
+                    estado, estado.atenciones[identificador], self.flota, notificar, unidades):
+                continue
             despacho = self.flota.despachar(estado, identificador)
             if despacho is None:
-                break  # La elegibilidad de unidades es común a P1–P5.
+                if politica is None:
+                    break
+                continue  # Cerrar tambien las retenciones restantes sin recurso.
             estado.cola.remove(identificador)
             despachos.append(despacho)
+            if unidades is not None:
+                unidades = [u for u in unidades if u.disponible]
+        if unidades == []:
+            for identificador in estado.cola:
+                a = estado.atenciones[identificador]
+                if a.inicio_retencion_min is not None and a.fin_retencion_min is None:
+                    politica.evaluar(estado, a, self.flota, notificar, unidades)
         return tuple(despachos)

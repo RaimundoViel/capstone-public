@@ -1,0 +1,565 @@
+Resultados de esta corrida: /Users/juanluispiwonka/Desktop/ING UC/2026-2/CAPSTONE/repositorio clonado 12:11/capstone/Resultados/solucion_constante_seed_6_20261126_235143_865561_3a8e9c7d
+[construcción] nota = 41.937
+[SA] it      1  T=  0.5000  mejor nota = 41.816
+[SA] it      2  T=  0.5000  mejor nota = 41.423
+[SA] it      3  T=  0.5000  mejor nota = 41.407
+[SA] it     38  T=  0.5000  mejor nota = 41.359
+[SA] it     55  T=  0.5000  mejor nota = 41.344
+[SA] it     66  T=  0.5000  mejor nota = 41.308
+[SA] it     69  T=  0.5000  mejor nota = 41.183
+[SA] it    118  T=  0.5000  mejor nota = 41.062
+[SA] it    127  T=  0.5000  mejor nota = 40.603
+[SA] it    128  T=  0.5000  mejor nota = 40.393
+[SA] it    211  T=  0.5000  mejor nota = 40.341
+[SA] it    218  T=  0.5000  mejor nota = 40.226
+[SA] it    219  T=  0.5000  mejor nota = 40.097
+[SA] terminó en it 500 (26520s; max_iter). Mejor nota = 40.097
+[top] top_1: nota búsqueda = 40.097 | 27 bases
+[top] top_2: nota búsqueda = 40.226 | 27 bases
+[top] top_3: nota búsqueda = 40.252 | 27 bases
+[top] top_4: nota búsqueda = 40.341 | 27 bases
+[top] top_5: nota búsqueda = 40.364 | 27 bases
+
+=== Iniciando validación: 4 soluciones x 100 réplicas = 400 evaluaciones ===
+[validación] Caso base (config_001) | configuración 1/4 | réplica 1/100 (semilla 5001) completada | total 1/400 (0.2%) | réplica: 6.8s | transcurrido: 0.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 2/100 (semilla 5002) completada | total 2/400 (0.5%) | réplica: 6.8s | transcurrido: 0.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 3/100 (semilla 5003) completada | total 3/400 (0.8%) | réplica: 5.9s | transcurrido: 0.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 4/100 (semilla 5004) completada | total 4/400 (1.0%) | réplica: 6.4s | transcurrido: 0.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 5/100 (semilla 5005) completada | total 5/400 (1.2%) | réplica: 6.0s | transcurrido: 0.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 6/100 (semilla 5006) completada | total 6/400 (1.5%) | réplica: 6.0s | transcurrido: 0.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 7/100 (semilla 5007) completada | total 7/400 (1.8%) | réplica: 6.5s | transcurrido: 0.7 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 8/100 (semilla 5008) completada | total 8/400 (2.0%) | réplica: 7.2s | transcurrido: 0.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 9/100 (semilla 5009) completada | total 9/400 (2.2%) | réplica: 6.2s | transcurrido: 1.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 10/100 (semilla 5010) completada | total 10/400 (2.5%) | réplica: 6.9s | transcurrido: 1.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 11/100 (semilla 5011) completada | total 11/400 (2.8%) | réplica: 7.0s | transcurrido: 1.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 12/100 (semilla 5012) completada | total 12/400 (3.0%) | réplica: 7.2s | transcurrido: 1.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 13/100 (semilla 5013) completada | total 13/400 (3.2%) | réplica: 6.0s | transcurrido: 1.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 14/100 (semilla 5014) completada | total 14/400 (3.5%) | réplica: 5.9s | transcurrido: 1.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 15/100 (semilla 5015) completada | total 15/400 (3.8%) | réplica: 7.5s | transcurrido: 1.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 16/100 (semilla 5016) completada | total 16/400 (4.0%) | réplica: 7.2s | transcurrido: 1.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 17/100 (semilla 5017) completada | total 17/400 (4.2%) | réplica: 5.9s | transcurrido: 1.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 18/100 (semilla 5018) completada | total 18/400 (4.5%) | réplica: 5.7s | transcurrido: 1.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 19/100 (semilla 5019) completada | total 19/400 (4.8%) | réplica: 7.0s | transcurrido: 2.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 20/100 (semilla 5020) completada | total 20/400 (5.0%) | réplica: 6.6s | transcurrido: 2.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 21/100 (semilla 5021) completada | total 21/400 (5.2%) | réplica: 6.8s | transcurrido: 2.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 22/100 (semilla 5022) completada | total 22/400 (5.5%) | réplica: 7.1s | transcurrido: 2.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 23/100 (semilla 5023) completada | total 23/400 (5.8%) | réplica: 6.5s | transcurrido: 2.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 24/100 (semilla 5024) completada | total 24/400 (6.0%) | réplica: 6.0s | transcurrido: 2.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 25/100 (semilla 5025) completada | total 25/400 (6.2%) | réplica: 6.4s | transcurrido: 2.7 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 26/100 (semilla 5026) completada | total 26/400 (6.5%) | réplica: 6.2s | transcurrido: 2.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 27/100 (semilla 5027) completada | total 27/400 (6.8%) | réplica: 6.6s | transcurrido: 2.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 28/100 (semilla 5028) completada | total 28/400 (7.0%) | réplica: 6.3s | transcurrido: 3.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 29/100 (semilla 5029) completada | total 29/400 (7.2%) | réplica: 6.4s | transcurrido: 3.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 30/100 (semilla 5030) completada | total 30/400 (7.5%) | réplica: 6.6s | transcurrido: 3.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 31/100 (semilla 5031) completada | total 31/400 (7.8%) | réplica: 7.0s | transcurrido: 3.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 32/100 (semilla 5032) completada | total 32/400 (8.0%) | réplica: 6.3s | transcurrido: 3.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 33/100 (semilla 5033) completada | total 33/400 (8.2%) | réplica: 6.2s | transcurrido: 3.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 34/100 (semilla 5034) completada | total 34/400 (8.5%) | réplica: 7.9s | transcurrido: 3.7 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 35/100 (semilla 5035) completada | total 35/400 (8.8%) | réplica: 6.0s | transcurrido: 3.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 36/100 (semilla 5036) completada | total 36/400 (9.0%) | réplica: 6.1s | transcurrido: 3.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 37/100 (semilla 5037) completada | total 37/400 (9.2%) | réplica: 7.2s | transcurrido: 4.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 38/100 (semilla 5038) completada | total 38/400 (9.5%) | réplica: 7.1s | transcurrido: 4.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 39/100 (semilla 5039) completada | total 39/400 (9.8%) | réplica: 6.5s | transcurrido: 4.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 40/100 (semilla 5040) completada | total 40/400 (10.0%) | réplica: 7.2s | transcurrido: 4.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 41/100 (semilla 5041) completada | total 41/400 (10.2%) | réplica: 7.0s | transcurrido: 4.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 42/100 (semilla 5042) completada | total 42/400 (10.5%) | réplica: 8.5s | transcurrido: 4.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 43/100 (semilla 5043) completada | total 43/400 (10.8%) | réplica: 7.4s | transcurrido: 4.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 44/100 (semilla 5044) completada | total 44/400 (11.0%) | réplica: 6.9s | transcurrido: 4.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 45/100 (semilla 5045) completada | total 45/400 (11.2%) | réplica: 6.5s | transcurrido: 5.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 46/100 (semilla 5046) completada | total 46/400 (11.5%) | réplica: 6.6s | transcurrido: 5.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 47/100 (semilla 5047) completada | total 47/400 (11.8%) | réplica: 6.8s | transcurrido: 5.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 48/100 (semilla 5048) completada | total 48/400 (12.0%) | réplica: 6.1s | transcurrido: 5.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 49/100 (semilla 5049) completada | total 49/400 (12.2%) | réplica: 6.6s | transcurrido: 5.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 50/100 (semilla 5050) completada | total 50/400 (12.5%) | réplica: 7.0s | transcurrido: 5.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 51/100 (semilla 5051) completada | total 51/400 (12.8%) | réplica: 6.6s | transcurrido: 5.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 52/100 (semilla 5052) completada | total 52/400 (13.0%) | réplica: 7.2s | transcurrido: 5.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 53/100 (semilla 5053) completada | total 53/400 (13.2%) | réplica: 5.9s | transcurrido: 5.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 54/100 (semilla 5054) completada | total 54/400 (13.5%) | réplica: 5.9s | transcurrido: 6.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 55/100 (semilla 5055) completada | total 55/400 (13.8%) | réplica: 7.3s | transcurrido: 6.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 56/100 (semilla 5056) completada | total 56/400 (14.0%) | réplica: 5.4s | transcurrido: 6.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 57/100 (semilla 5057) completada | total 57/400 (14.2%) | réplica: 5.6s | transcurrido: 6.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 58/100 (semilla 5058) completada | total 58/400 (14.5%) | réplica: 5.8s | transcurrido: 6.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 59/100 (semilla 5059) completada | total 59/400 (14.8%) | réplica: 6.7s | transcurrido: 6.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 60/100 (semilla 5060) completada | total 60/400 (15.0%) | réplica: 7.3s | transcurrido: 6.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 61/100 (semilla 5061) completada | total 61/400 (15.2%) | réplica: 6.7s | transcurrido: 6.7 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 62/100 (semilla 5062) completada | total 62/400 (15.5%) | réplica: 6.5s | transcurrido: 6.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 63/100 (semilla 5063) completada | total 63/400 (15.8%) | réplica: 6.8s | transcurrido: 6.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 64/100 (semilla 5064) completada | total 64/400 (16.0%) | réplica: 6.9s | transcurrido: 7.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 65/100 (semilla 5065) completada | total 65/400 (16.2%) | réplica: 5.7s | transcurrido: 7.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 66/100 (semilla 5066) completada | total 66/400 (16.5%) | réplica: 7.2s | transcurrido: 7.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 67/100 (semilla 5067) completada | total 67/400 (16.8%) | réplica: 6.1s | transcurrido: 7.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 68/100 (semilla 5068) completada | total 68/400 (17.0%) | réplica: 6.0s | transcurrido: 7.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 69/100 (semilla 5069) completada | total 69/400 (17.2%) | réplica: 6.0s | transcurrido: 7.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 70/100 (semilla 5070) completada | total 70/400 (17.5%) | réplica: 7.0s | transcurrido: 7.7 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 71/100 (semilla 5071) completada | total 71/400 (17.8%) | réplica: 7.7s | transcurrido: 7.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 72/100 (semilla 5072) completada | total 72/400 (18.0%) | réplica: 5.8s | transcurrido: 7.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 73/100 (semilla 5073) completada | total 73/400 (18.2%) | réplica: 6.2s | transcurrido: 8.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 74/100 (semilla 5074) completada | total 74/400 (18.5%) | réplica: 5.9s | transcurrido: 8.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 75/100 (semilla 5075) completada | total 75/400 (18.8%) | réplica: 6.3s | transcurrido: 8.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 76/100 (semilla 5076) completada | total 76/400 (19.0%) | réplica: 5.6s | transcurrido: 8.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 77/100 (semilla 5077) completada | total 77/400 (19.2%) | réplica: 7.4s | transcurrido: 8.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 78/100 (semilla 5078) completada | total 78/400 (19.5%) | réplica: 6.1s | transcurrido: 8.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 79/100 (semilla 5079) completada | total 79/400 (19.8%) | réplica: 6.9s | transcurrido: 8.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 80/100 (semilla 5080) completada | total 80/400 (20.0%) | réplica: 7.1s | transcurrido: 8.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 81/100 (semilla 5081) completada | total 81/400 (20.2%) | réplica: 7.2s | transcurrido: 8.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 82/100 (semilla 5082) completada | total 82/400 (20.5%) | réplica: 6.0s | transcurrido: 9.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 83/100 (semilla 5083) completada | total 83/400 (20.8%) | réplica: 7.3s | transcurrido: 9.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 84/100 (semilla 5084) completada | total 84/400 (21.0%) | réplica: 6.0s | transcurrido: 9.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 85/100 (semilla 5085) completada | total 85/400 (21.2%) | réplica: 7.2s | transcurrido: 9.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 86/100 (semilla 5086) completada | total 86/400 (21.5%) | réplica: 6.8s | transcurrido: 9.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 87/100 (semilla 5087) completada | total 87/400 (21.8%) | réplica: 7.1s | transcurrido: 9.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 88/100 (semilla 5088) completada | total 88/400 (22.0%) | réplica: 6.3s | transcurrido: 9.7 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 89/100 (semilla 5089) completada | total 89/400 (22.2%) | réplica: 5.8s | transcurrido: 9.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 90/100 (semilla 5090) completada | total 90/400 (22.5%) | réplica: 7.1s | transcurrido: 9.9 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 91/100 (semilla 5091) completada | total 91/400 (22.8%) | réplica: 7.1s | transcurrido: 10.0 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 92/100 (semilla 5092) completada | total 92/400 (23.0%) | réplica: 5.8s | transcurrido: 10.1 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 93/100 (semilla 5093) completada | total 93/400 (23.2%) | réplica: 6.4s | transcurrido: 10.2 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 94/100 (semilla 5094) completada | total 94/400 (23.5%) | réplica: 6.6s | transcurrido: 10.3 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 95/100 (semilla 5095) completada | total 95/400 (23.8%) | réplica: 6.2s | transcurrido: 10.4 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 96/100 (semilla 5096) completada | total 96/400 (24.0%) | réplica: 5.7s | transcurrido: 10.5 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 97/100 (semilla 5097) completada | total 97/400 (24.2%) | réplica: 5.9s | transcurrido: 10.6 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 98/100 (semilla 5098) completada | total 98/400 (24.5%) | réplica: 5.9s | transcurrido: 10.7 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 99/100 (semilla 5099) completada | total 99/400 (24.8%) | réplica: 6.3s | transcurrido: 10.8 min
+[validación] Caso base (config_001) | configuración 1/4 | réplica 100/100 (semilla 5100) completada | total 100/400 (25.0%) | réplica: 6.0s | transcurrido: 10.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 1/100 (semilla 5001) completada | total 101/400 (25.2%) | réplica: 7.4s | transcurrido: 11.0 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 2/100 (semilla 5002) completada | total 102/400 (25.5%) | réplica: 7.2s | transcurrido: 11.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 3/100 (semilla 5003) completada | total 103/400 (25.8%) | réplica: 6.6s | transcurrido: 11.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 4/100 (semilla 5004) completada | total 104/400 (26.0%) | réplica: 7.7s | transcurrido: 11.4 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 5/100 (semilla 5005) completada | total 105/400 (26.2%) | réplica: 7.1s | transcurrido: 11.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 6/100 (semilla 5006) completada | total 106/400 (26.5%) | réplica: 7.6s | transcurrido: 11.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 7/100 (semilla 5007) completada | total 107/400 (26.8%) | réplica: 7.3s | transcurrido: 11.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 8/100 (semilla 5008) completada | total 108/400 (27.0%) | réplica: 7.4s | transcurrido: 11.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 9/100 (semilla 5009) completada | total 109/400 (27.2%) | réplica: 6.6s | transcurrido: 12.0 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 10/100 (semilla 5010) completada | total 110/400 (27.5%) | réplica: 7.4s | transcurrido: 12.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 11/100 (semilla 5011) completada | total 111/400 (27.8%) | réplica: 7.4s | transcurrido: 12.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 12/100 (semilla 5012) completada | total 112/400 (28.0%) | réplica: 6.8s | transcurrido: 12.4 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 13/100 (semilla 5013) completada | total 113/400 (28.2%) | réplica: 7.1s | transcurrido: 12.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 14/100 (semilla 5014) completada | total 114/400 (28.5%) | réplica: 6.7s | transcurrido: 12.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 15/100 (semilla 5015) completada | total 115/400 (28.8%) | réplica: 7.5s | transcurrido: 12.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 16/100 (semilla 5016) completada | total 116/400 (29.0%) | réplica: 6.9s | transcurrido: 12.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 17/100 (semilla 5017) completada | total 117/400 (29.2%) | réplica: 7.3s | transcurrido: 12.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 18/100 (semilla 5018) completada | total 118/400 (29.5%) | réplica: 5.9s | transcurrido: 13.0 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 19/100 (semilla 5019) completada | total 119/400 (29.8%) | réplica: 7.2s | transcurrido: 13.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 20/100 (semilla 5020) completada | total 120/400 (30.0%) | réplica: 7.0s | transcurrido: 13.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 21/100 (semilla 5021) completada | total 121/400 (30.2%) | réplica: 7.1s | transcurrido: 13.4 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 22/100 (semilla 5022) completada | total 122/400 (30.5%) | réplica: 7.4s | transcurrido: 13.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 23/100 (semilla 5023) completada | total 123/400 (30.8%) | réplica: 7.0s | transcurrido: 13.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 24/100 (semilla 5024) completada | total 124/400 (31.0%) | réplica: 6.3s | transcurrido: 13.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 25/100 (semilla 5025) completada | total 125/400 (31.2%) | réplica: 7.1s | transcurrido: 13.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 26/100 (semilla 5026) completada | total 126/400 (31.5%) | réplica: 6.7s | transcurrido: 14.0 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 27/100 (semilla 5027) completada | total 127/400 (31.8%) | réplica: 7.9s | transcurrido: 14.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 28/100 (semilla 5028) completada | total 128/400 (32.0%) | réplica: 7.0s | transcurrido: 14.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 29/100 (semilla 5029) completada | total 129/400 (32.2%) | réplica: 7.5s | transcurrido: 14.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 30/100 (semilla 5030) completada | total 130/400 (32.5%) | réplica: 7.9s | transcurrido: 14.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 31/100 (semilla 5031) completada | total 131/400 (32.8%) | réplica: 7.5s | transcurrido: 14.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 32/100 (semilla 5032) completada | total 132/400 (33.0%) | réplica: 7.5s | transcurrido: 14.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 33/100 (semilla 5033) completada | total 133/400 (33.2%) | réplica: 7.0s | transcurrido: 14.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 34/100 (semilla 5034) completada | total 134/400 (33.5%) | réplica: 7.7s | transcurrido: 15.0 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 35/100 (semilla 5035) completada | total 135/400 (33.8%) | réplica: 7.8s | transcurrido: 15.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 36/100 (semilla 5036) completada | total 136/400 (34.0%) | réplica: 6.9s | transcurrido: 15.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 37/100 (semilla 5037) completada | total 137/400 (34.2%) | réplica: 7.1s | transcurrido: 15.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 38/100 (semilla 5038) completada | total 138/400 (34.5%) | réplica: 7.0s | transcurrido: 15.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 39/100 (semilla 5039) completada | total 139/400 (34.8%) | réplica: 7.1s | transcurrido: 15.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 40/100 (semilla 5040) completada | total 140/400 (35.0%) | réplica: 7.6s | transcurrido: 15.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 41/100 (semilla 5041) completada | total 141/400 (35.2%) | réplica: 6.9s | transcurrido: 15.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 42/100 (semilla 5042) completada | total 142/400 (35.5%) | réplica: 7.9s | transcurrido: 15.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 43/100 (semilla 5043) completada | total 143/400 (35.8%) | réplica: 7.5s | transcurrido: 16.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 44/100 (semilla 5044) completada | total 144/400 (36.0%) | réplica: 8.0s | transcurrido: 16.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 45/100 (semilla 5045) completada | total 145/400 (36.2%) | réplica: 7.8s | transcurrido: 16.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 46/100 (semilla 5046) completada | total 146/400 (36.5%) | réplica: 7.1s | transcurrido: 16.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 47/100 (semilla 5047) completada | total 147/400 (36.8%) | réplica: 7.4s | transcurrido: 16.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 48/100 (semilla 5048) completada | total 148/400 (37.0%) | réplica: 7.5s | transcurrido: 16.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 49/100 (semilla 5049) completada | total 149/400 (37.2%) | réplica: 6.9s | transcurrido: 16.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 50/100 (semilla 5050) completada | total 150/400 (37.5%) | réplica: 7.7s | transcurrido: 16.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 51/100 (semilla 5051) completada | total 151/400 (37.8%) | réplica: 7.0s | transcurrido: 17.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 52/100 (semilla 5052) completada | total 152/400 (38.0%) | réplica: 8.0s | transcurrido: 17.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 53/100 (semilla 5053) completada | total 153/400 (38.2%) | réplica: 6.4s | transcurrido: 17.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 54/100 (semilla 5054) completada | total 154/400 (38.5%) | réplica: 7.0s | transcurrido: 17.4 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 55/100 (semilla 5055) completada | total 155/400 (38.8%) | réplica: 8.2s | transcurrido: 17.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 56/100 (semilla 5056) completada | total 156/400 (39.0%) | réplica: 6.2s | transcurrido: 17.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 57/100 (semilla 5057) completada | total 157/400 (39.2%) | réplica: 6.2s | transcurrido: 17.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 58/100 (semilla 5058) completada | total 158/400 (39.5%) | réplica: 6.0s | transcurrido: 17.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 59/100 (semilla 5059) completada | total 159/400 (39.8%) | réplica: 6.7s | transcurrido: 18.0 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 60/100 (semilla 5060) completada | total 160/400 (40.0%) | réplica: 7.6s | transcurrido: 18.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 61/100 (semilla 5061) completada | total 161/400 (40.2%) | réplica: 7.1s | transcurrido: 18.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 62/100 (semilla 5062) completada | total 162/400 (40.5%) | réplica: 6.8s | transcurrido: 18.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 63/100 (semilla 5063) completada | total 163/400 (40.8%) | réplica: 7.7s | transcurrido: 18.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 64/100 (semilla 5064) completada | total 164/400 (41.0%) | réplica: 7.5s | transcurrido: 18.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 65/100 (semilla 5065) completada | total 165/400 (41.2%) | réplica: 6.8s | transcurrido: 18.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 66/100 (semilla 5066) completada | total 166/400 (41.5%) | réplica: 8.0s | transcurrido: 18.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 67/100 (semilla 5067) completada | total 167/400 (41.8%) | réplica: 6.6s | transcurrido: 18.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 68/100 (semilla 5068) completada | total 168/400 (42.0%) | réplica: 6.3s | transcurrido: 19.0 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 69/100 (semilla 5069) completada | total 169/400 (42.2%) | réplica: 6.5s | transcurrido: 19.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 70/100 (semilla 5070) completada | total 170/400 (42.5%) | réplica: 6.8s | transcurrido: 19.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 71/100 (semilla 5071) completada | total 171/400 (42.8%) | réplica: 7.7s | transcurrido: 19.4 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 72/100 (semilla 5072) completada | total 172/400 (43.0%) | réplica: 6.0s | transcurrido: 19.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 73/100 (semilla 5073) completada | total 173/400 (43.2%) | réplica: 6.5s | transcurrido: 19.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 74/100 (semilla 5074) completada | total 174/400 (43.5%) | réplica: 6.5s | transcurrido: 19.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 75/100 (semilla 5075) completada | total 175/400 (43.8%) | réplica: 7.0s | transcurrido: 19.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 76/100 (semilla 5076) completada | total 176/400 (44.0%) | réplica: 6.7s | transcurrido: 19.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 77/100 (semilla 5077) completada | total 177/400 (44.2%) | réplica: 7.6s | transcurrido: 20.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 78/100 (semilla 5078) completada | total 178/400 (44.5%) | réplica: 6.6s | transcurrido: 20.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 79/100 (semilla 5079) completada | total 179/400 (44.8%) | réplica: 7.3s | transcurrido: 20.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 80/100 (semilla 5080) completada | total 180/400 (45.0%) | réplica: 7.3s | transcurrido: 20.4 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 81/100 (semilla 5081) completada | total 181/400 (45.2%) | réplica: 7.4s | transcurrido: 20.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 82/100 (semilla 5082) completada | total 182/400 (45.5%) | réplica: 6.3s | transcurrido: 20.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 83/100 (semilla 5083) completada | total 183/400 (45.8%) | réplica: 7.4s | transcurrido: 20.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 84/100 (semilla 5084) completada | total 184/400 (46.0%) | réplica: 5.9s | transcurrido: 20.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 85/100 (semilla 5085) completada | total 185/400 (46.2%) | réplica: 7.3s | transcurrido: 21.0 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 86/100 (semilla 5086) completada | total 186/400 (46.5%) | réplica: 7.6s | transcurrido: 21.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 87/100 (semilla 5087) completada | total 187/400 (46.8%) | réplica: 7.8s | transcurrido: 21.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 88/100 (semilla 5088) completada | total 188/400 (47.0%) | réplica: 7.3s | transcurrido: 21.4 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 89/100 (semilla 5089) completada | total 189/400 (47.2%) | réplica: 6.5s | transcurrido: 21.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 90/100 (semilla 5090) completada | total 190/400 (47.5%) | réplica: 7.0s | transcurrido: 21.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 91/100 (semilla 5091) completada | total 191/400 (47.8%) | réplica: 7.1s | transcurrido: 21.7 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 92/100 (semilla 5092) completada | total 192/400 (48.0%) | réplica: 6.2s | transcurrido: 21.8 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 93/100 (semilla 5093) completada | total 193/400 (48.2%) | réplica: 6.8s | transcurrido: 21.9 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 94/100 (semilla 5094) completada | total 194/400 (48.5%) | réplica: 7.8s | transcurrido: 22.1 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 95/100 (semilla 5095) completada | total 195/400 (48.8%) | réplica: 6.8s | transcurrido: 22.2 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 96/100 (semilla 5096) completada | total 196/400 (49.0%) | réplica: 6.3s | transcurrido: 22.3 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 97/100 (semilla 5097) completada | total 197/400 (49.2%) | réplica: 7.1s | transcurrido: 22.4 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 98/100 (semilla 5098) completada | total 198/400 (49.5%) | réplica: 7.4s | transcurrido: 22.5 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 99/100 (semilla 5099) completada | total 199/400 (49.8%) | réplica: 7.2s | transcurrido: 22.6 min
+[validación] Greedy (config_002) | configuración 2/4 | réplica 100/100 (semilla 5100) completada | total 200/400 (50.0%) | réplica: 7.1s | transcurrido: 22.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 1/100 (semilla 5001) completada | total 201/400 (50.2%) | réplica: 6.7s | transcurrido: 22.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 2/100 (semilla 5002) completada | total 202/400 (50.5%) | réplica: 7.0s | transcurrido: 23.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 3/100 (semilla 5003) completada | total 203/400 (50.8%) | réplica: 6.7s | transcurrido: 23.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 4/100 (semilla 5004) completada | total 204/400 (51.0%) | réplica: 7.6s | transcurrido: 23.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 5/100 (semilla 5005) completada | total 205/400 (51.2%) | réplica: 7.2s | transcurrido: 23.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 6/100 (semilla 5006) completada | total 206/400 (51.5%) | réplica: 7.5s | transcurrido: 23.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 7/100 (semilla 5007) completada | total 207/400 (51.8%) | réplica: 7.0s | transcurrido: 23.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 8/100 (semilla 5008) completada | total 208/400 (52.0%) | réplica: 7.6s | transcurrido: 23.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 9/100 (semilla 5009) completada | total 209/400 (52.2%) | réplica: 6.8s | transcurrido: 23.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 10/100 (semilla 5010) completada | total 210/400 (52.5%) | réplica: 7.8s | transcurrido: 24.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 11/100 (semilla 5011) completada | total 211/400 (52.8%) | réplica: 7.6s | transcurrido: 24.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 12/100 (semilla 5012) completada | total 212/400 (53.0%) | réplica: 7.2s | transcurrido: 24.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 13/100 (semilla 5013) completada | total 213/400 (53.2%) | réplica: 6.9s | transcurrido: 24.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 14/100 (semilla 5014) completada | total 214/400 (53.5%) | réplica: 6.2s | transcurrido: 24.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 15/100 (semilla 5015) completada | total 215/400 (53.8%) | réplica: 7.7s | transcurrido: 24.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 16/100 (semilla 5016) completada | total 216/400 (54.0%) | réplica: 6.6s | transcurrido: 24.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 17/100 (semilla 5017) completada | total 217/400 (54.2%) | réplica: 6.6s | transcurrido: 24.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 18/100 (semilla 5018) completada | total 218/400 (54.5%) | réplica: 6.0s | transcurrido: 24.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 19/100 (semilla 5019) completada | total 219/400 (54.8%) | réplica: 7.3s | transcurrido: 25.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 20/100 (semilla 5020) completada | total 220/400 (55.0%) | réplica: 6.8s | transcurrido: 25.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 21/100 (semilla 5021) completada | total 221/400 (55.2%) | réplica: 7.5s | transcurrido: 25.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 22/100 (semilla 5022) completada | total 222/400 (55.5%) | réplica: 7.5s | transcurrido: 25.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 23/100 (semilla 5023) completada | total 223/400 (55.8%) | réplica: 7.2s | transcurrido: 25.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 24/100 (semilla 5024) completada | total 224/400 (56.0%) | réplica: 6.3s | transcurrido: 25.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 25/100 (semilla 5025) completada | total 225/400 (56.2%) | réplica: 7.4s | transcurrido: 25.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 26/100 (semilla 5026) completada | total 226/400 (56.5%) | réplica: 7.2s | transcurrido: 25.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 27/100 (semilla 5027) completada | total 227/400 (56.8%) | réplica: 7.3s | transcurrido: 25.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 28/100 (semilla 5028) completada | total 228/400 (57.0%) | réplica: 7.0s | transcurrido: 26.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 29/100 (semilla 5029) completada | total 229/400 (57.2%) | réplica: 7.9s | transcurrido: 26.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 30/100 (semilla 5030) completada | total 230/400 (57.5%) | réplica: 7.3s | transcurrido: 26.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 31/100 (semilla 5031) completada | total 231/400 (57.8%) | réplica: 7.3s | transcurrido: 26.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 32/100 (semilla 5032) completada | total 232/400 (58.0%) | réplica: 7.3s | transcurrido: 26.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 33/100 (semilla 5033) completada | total 233/400 (58.2%) | réplica: 7.1s | transcurrido: 26.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 34/100 (semilla 5034) completada | total 234/400 (58.5%) | réplica: 8.4s | transcurrido: 26.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 35/100 (semilla 5035) completada | total 235/400 (58.8%) | réplica: 7.4s | transcurrido: 26.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 36/100 (semilla 5036) completada | total 236/400 (59.0%) | réplica: 7.2s | transcurrido: 27.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 37/100 (semilla 5037) completada | total 237/400 (59.2%) | réplica: 6.9s | transcurrido: 27.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 38/100 (semilla 5038) completada | total 238/400 (59.5%) | réplica: 7.2s | transcurrido: 27.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 39/100 (semilla 5039) completada | total 239/400 (59.8%) | réplica: 7.6s | transcurrido: 27.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 40/100 (semilla 5040) completada | total 240/400 (60.0%) | réplica: 7.4s | transcurrido: 27.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 41/100 (semilla 5041) completada | total 241/400 (60.2%) | réplica: 6.8s | transcurrido: 27.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 42/100 (semilla 5042) completada | total 242/400 (60.5%) | réplica: 7.9s | transcurrido: 27.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 43/100 (semilla 5043) completada | total 243/400 (60.8%) | réplica: 7.4s | transcurrido: 27.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 44/100 (semilla 5044) completada | total 244/400 (61.0%) | réplica: 7.7s | transcurrido: 28.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 45/100 (semilla 5045) completada | total 245/400 (61.2%) | réplica: 7.0s | transcurrido: 28.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 46/100 (semilla 5046) completada | total 246/400 (61.5%) | réplica: 6.9s | transcurrido: 28.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 47/100 (semilla 5047) completada | total 247/400 (61.8%) | réplica: 7.3s | transcurrido: 28.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 48/100 (semilla 5048) completada | total 248/400 (62.0%) | réplica: 7.2s | transcurrido: 28.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 49/100 (semilla 5049) completada | total 249/400 (62.2%) | réplica: 6.7s | transcurrido: 28.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 50/100 (semilla 5050) completada | total 250/400 (62.5%) | réplica: 7.4s | transcurrido: 28.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 51/100 (semilla 5051) completada | total 251/400 (62.8%) | réplica: 7.0s | transcurrido: 28.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 52/100 (semilla 5052) completada | total 252/400 (63.0%) | réplica: 7.3s | transcurrido: 29.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 53/100 (semilla 5053) completada | total 253/400 (63.2%) | réplica: 6.1s | transcurrido: 29.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 54/100 (semilla 5054) completada | total 254/400 (63.5%) | réplica: 6.2s | transcurrido: 29.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 55/100 (semilla 5055) completada | total 255/400 (63.8%) | réplica: 7.4s | transcurrido: 29.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 56/100 (semilla 5056) completada | total 256/400 (64.0%) | réplica: 6.2s | transcurrido: 29.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 57/100 (semilla 5057) completada | total 257/400 (64.2%) | réplica: 5.9s | transcurrido: 29.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 58/100 (semilla 5058) completada | total 258/400 (64.5%) | réplica: 6.0s | transcurrido: 29.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 59/100 (semilla 5059) completada | total 259/400 (64.8%) | réplica: 6.9s | transcurrido: 29.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 60/100 (semilla 5060) completada | total 260/400 (65.0%) | réplica: 7.8s | transcurrido: 29.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 61/100 (semilla 5061) completada | total 261/400 (65.2%) | réplica: 7.2s | transcurrido: 30.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 62/100 (semilla 5062) completada | total 262/400 (65.5%) | réplica: 7.0s | transcurrido: 30.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 63/100 (semilla 5063) completada | total 263/400 (65.8%) | réplica: 7.0s | transcurrido: 30.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 64/100 (semilla 5064) completada | total 264/400 (66.0%) | réplica: 7.7s | transcurrido: 30.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 65/100 (semilla 5065) completada | total 265/400 (66.2%) | réplica: 6.2s | transcurrido: 30.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 66/100 (semilla 5066) completada | total 266/400 (66.5%) | réplica: 7.6s | transcurrido: 30.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 67/100 (semilla 5067) completada | total 267/400 (66.8%) | réplica: 6.9s | transcurrido: 30.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 68/100 (semilla 5068) completada | total 268/400 (67.0%) | réplica: 6.3s | transcurrido: 30.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 69/100 (semilla 5069) completada | total 269/400 (67.2%) | réplica: 6.8s | transcurrido: 30.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 70/100 (semilla 5070) completada | total 270/400 (67.5%) | réplica: 6.5s | transcurrido: 31.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 71/100 (semilla 5071) completada | total 271/400 (67.8%) | réplica: 7.7s | transcurrido: 31.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 72/100 (semilla 5072) completada | total 272/400 (68.0%) | réplica: 6.3s | transcurrido: 31.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 73/100 (semilla 5073) completada | total 273/400 (68.2%) | réplica: 6.7s | transcurrido: 31.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 74/100 (semilla 5074) completada | total 274/400 (68.5%) | réplica: 5.9s | transcurrido: 31.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 75/100 (semilla 5075) completada | total 275/400 (68.8%) | réplica: 6.7s | transcurrido: 31.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 76/100 (semilla 5076) completada | total 276/400 (69.0%) | réplica: 6.8s | transcurrido: 31.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 77/100 (semilla 5077) completada | total 277/400 (69.2%) | réplica: 7.4s | transcurrido: 31.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 78/100 (semilla 5078) completada | total 278/400 (69.5%) | réplica: 6.7s | transcurrido: 31.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 79/100 (semilla 5079) completada | total 279/400 (69.8%) | réplica: 7.1s | transcurrido: 32.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 80/100 (semilla 5080) completada | total 280/400 (70.0%) | réplica: 7.3s | transcurrido: 32.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 81/100 (semilla 5081) completada | total 281/400 (70.2%) | réplica: 7.0s | transcurrido: 32.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 82/100 (semilla 5082) completada | total 282/400 (70.5%) | réplica: 6.1s | transcurrido: 32.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 83/100 (semilla 5083) completada | total 283/400 (70.8%) | réplica: 6.9s | transcurrido: 32.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 84/100 (semilla 5084) completada | total 284/400 (71.0%) | réplica: 5.6s | transcurrido: 32.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 85/100 (semilla 5085) completada | total 285/400 (71.2%) | réplica: 8.2s | transcurrido: 32.7 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 86/100 (semilla 5086) completada | total 286/400 (71.5%) | réplica: 6.8s | transcurrido: 32.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 87/100 (semilla 5087) completada | total 287/400 (71.8%) | réplica: 7.4s | transcurrido: 33.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 88/100 (semilla 5088) completada | total 288/400 (72.0%) | réplica: 7.3s | transcurrido: 33.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 89/100 (semilla 5089) completada | total 289/400 (72.2%) | réplica: 7.2s | transcurrido: 33.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 90/100 (semilla 5090) completada | total 290/400 (72.5%) | réplica: 6.5s | transcurrido: 33.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 91/100 (semilla 5091) completada | total 291/400 (72.8%) | réplica: 7.2s | transcurrido: 33.4 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 92/100 (semilla 5092) completada | total 292/400 (73.0%) | réplica: 6.1s | transcurrido: 33.5 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 93/100 (semilla 5093) completada | total 293/400 (73.2%) | réplica: 6.6s | transcurrido: 33.6 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 94/100 (semilla 5094) completada | total 294/400 (73.5%) | réplica: 6.9s | transcurrido: 33.8 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 95/100 (semilla 5095) completada | total 295/400 (73.8%) | réplica: 6.4s | transcurrido: 33.9 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 96/100 (semilla 5096) completada | total 296/400 (74.0%) | réplica: 6.3s | transcurrido: 34.0 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 97/100 (semilla 5097) completada | total 297/400 (74.2%) | réplica: 6.4s | transcurrido: 34.1 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 98/100 (semilla 5098) completada | total 298/400 (74.5%) | réplica: 6.9s | transcurrido: 34.2 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 99/100 (semilla 5099) completada | total 299/400 (74.8%) | réplica: 7.4s | transcurrido: 34.3 min
+[validación] Candidata SA 1 (config_003) | configuración 3/4 | réplica 100/100 (semilla 5100) completada | total 300/400 (75.0%) | réplica: 7.0s | transcurrido: 34.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 1/100 (semilla 5001) completada | total 301/400 (75.2%) | réplica: 6.8s | transcurrido: 34.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 2/100 (semilla 5002) completada | total 302/400 (75.5%) | réplica: 7.1s | transcurrido: 34.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 3/100 (semilla 5003) completada | total 303/400 (75.8%) | réplica: 6.5s | transcurrido: 34.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 4/100 (semilla 5004) completada | total 304/400 (76.0%) | réplica: 7.9s | transcurrido: 34.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 5/100 (semilla 5005) completada | total 305/400 (76.2%) | réplica: 6.5s | transcurrido: 35.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 6/100 (semilla 5006) completada | total 306/400 (76.5%) | réplica: 7.2s | transcurrido: 35.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 7/100 (semilla 5007) completada | total 307/400 (76.8%) | réplica: 6.9s | transcurrido: 35.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 8/100 (semilla 5008) completada | total 308/400 (77.0%) | réplica: 7.6s | transcurrido: 35.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 9/100 (semilla 5009) completada | total 309/400 (77.2%) | réplica: 6.4s | transcurrido: 35.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 10/100 (semilla 5010) completada | total 310/400 (77.5%) | réplica: 7.6s | transcurrido: 35.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 11/100 (semilla 5011) completada | total 311/400 (77.8%) | réplica: 7.4s | transcurrido: 35.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 12/100 (semilla 5012) completada | total 312/400 (78.0%) | réplica: 6.7s | transcurrido: 35.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 13/100 (semilla 5013) completada | total 313/400 (78.2%) | réplica: 7.3s | transcurrido: 36.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 14/100 (semilla 5014) completada | total 314/400 (78.5%) | réplica: 6.1s | transcurrido: 36.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 15/100 (semilla 5015) completada | total 315/400 (78.8%) | réplica: 7.5s | transcurrido: 36.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 16/100 (semilla 5016) completada | total 316/400 (79.0%) | réplica: 6.8s | transcurrido: 36.3 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 17/100 (semilla 5017) completada | total 317/400 (79.2%) | réplica: 6.8s | transcurrido: 36.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 18/100 (semilla 5018) completada | total 318/400 (79.5%) | réplica: 5.9s | transcurrido: 36.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 19/100 (semilla 5019) completada | total 319/400 (79.8%) | réplica: 7.3s | transcurrido: 36.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 20/100 (semilla 5020) completada | total 320/400 (80.0%) | réplica: 7.3s | transcurrido: 36.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 21/100 (semilla 5021) completada | total 321/400 (80.2%) | réplica: 7.0s | transcurrido: 36.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 22/100 (semilla 5022) completada | total 322/400 (80.5%) | réplica: 7.6s | transcurrido: 37.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 23/100 (semilla 5023) completada | total 323/400 (80.8%) | réplica: 7.1s | transcurrido: 37.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 24/100 (semilla 5024) completada | total 324/400 (81.0%) | réplica: 6.4s | transcurrido: 37.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 25/100 (semilla 5025) completada | total 325/400 (81.2%) | réplica: 6.7s | transcurrido: 37.3 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 26/100 (semilla 5026) completada | total 326/400 (81.5%) | réplica: 6.9s | transcurrido: 37.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 27/100 (semilla 5027) completada | total 327/400 (81.8%) | réplica: 7.2s | transcurrido: 37.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 28/100 (semilla 5028) completada | total 328/400 (82.0%) | réplica: 6.8s | transcurrido: 37.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 29/100 (semilla 5029) completada | total 329/400 (82.2%) | réplica: 7.7s | transcurrido: 37.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 30/100 (semilla 5030) completada | total 330/400 (82.5%) | réplica: 7.4s | transcurrido: 37.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 31/100 (semilla 5031) completada | total 331/400 (82.8%) | réplica: 7.3s | transcurrido: 38.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 32/100 (semilla 5032) completada | total 332/400 (83.0%) | réplica: 7.0s | transcurrido: 38.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 33/100 (semilla 5033) completada | total 333/400 (83.2%) | réplica: 7.3s | transcurrido: 38.3 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 34/100 (semilla 5034) completada | total 334/400 (83.5%) | réplica: 8.0s | transcurrido: 38.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 35/100 (semilla 5035) completada | total 335/400 (83.8%) | réplica: 7.4s | transcurrido: 38.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 36/100 (semilla 5036) completada | total 336/400 (84.0%) | réplica: 6.9s | transcurrido: 38.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 37/100 (semilla 5037) completada | total 337/400 (84.2%) | réplica: 7.0s | transcurrido: 38.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 38/100 (semilla 5038) completada | total 338/400 (84.5%) | réplica: 7.1s | transcurrido: 38.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 39/100 (semilla 5039) completada | total 339/400 (84.8%) | réplica: 7.6s | transcurrido: 39.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 40/100 (semilla 5040) completada | total 340/400 (85.0%) | réplica: 7.3s | transcurrido: 39.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 41/100 (semilla 5041) completada | total 341/400 (85.2%) | réplica: 6.6s | transcurrido: 39.3 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 42/100 (semilla 5042) completada | total 342/400 (85.5%) | réplica: 7.8s | transcurrido: 39.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 43/100 (semilla 5043) completada | total 343/400 (85.8%) | réplica: 7.1s | transcurrido: 39.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 44/100 (semilla 5044) completada | total 344/400 (86.0%) | réplica: 7.8s | transcurrido: 39.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 45/100 (semilla 5045) completada | total 345/400 (86.2%) | réplica: 7.4s | transcurrido: 39.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 46/100 (semilla 5046) completada | total 346/400 (86.5%) | réplica: 6.9s | transcurrido: 39.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 47/100 (semilla 5047) completada | total 347/400 (86.8%) | réplica: 7.7s | transcurrido: 40.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 48/100 (semilla 5048) completada | total 348/400 (87.0%) | réplica: 7.1s | transcurrido: 40.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 49/100 (semilla 5049) completada | total 349/400 (87.2%) | réplica: 6.4s | transcurrido: 40.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 50/100 (semilla 5050) completada | total 350/400 (87.5%) | réplica: 7.3s | transcurrido: 40.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 51/100 (semilla 5051) completada | total 351/400 (87.8%) | réplica: 7.2s | transcurrido: 40.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 52/100 (semilla 5052) completada | total 352/400 (88.0%) | réplica: 7.5s | transcurrido: 40.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 53/100 (semilla 5053) completada | total 353/400 (88.2%) | réplica: 6.2s | transcurrido: 40.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 54/100 (semilla 5054) completada | total 354/400 (88.5%) | réplica: 6.3s | transcurrido: 40.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 55/100 (semilla 5055) completada | total 355/400 (88.8%) | réplica: 8.1s | transcurrido: 40.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 56/100 (semilla 5056) completada | total 356/400 (89.0%) | réplica: 5.8s | transcurrido: 41.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 57/100 (semilla 5057) completada | total 357/400 (89.2%) | réplica: 6.1s | transcurrido: 41.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 58/100 (semilla 5058) completada | total 358/400 (89.5%) | réplica: 5.9s | transcurrido: 41.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 59/100 (semilla 5059) completada | total 359/400 (89.8%) | réplica: 6.7s | transcurrido: 41.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 60/100 (semilla 5060) completada | total 360/400 (90.0%) | réplica: 7.5s | transcurrido: 41.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 61/100 (semilla 5061) completada | total 361/400 (90.2%) | réplica: 7.2s | transcurrido: 41.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 62/100 (semilla 5062) completada | total 362/400 (90.5%) | réplica: 6.8s | transcurrido: 41.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 63/100 (semilla 5063) completada | total 363/400 (90.8%) | réplica: 7.3s | transcurrido: 41.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 64/100 (semilla 5064) completada | total 364/400 (91.0%) | réplica: 7.1s | transcurrido: 41.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 65/100 (semilla 5065) completada | total 365/400 (91.2%) | réplica: 6.2s | transcurrido: 42.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 66/100 (semilla 5066) completada | total 366/400 (91.5%) | réplica: 7.6s | transcurrido: 42.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 67/100 (semilla 5067) completada | total 367/400 (91.8%) | réplica: 6.7s | transcurrido: 42.3 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 68/100 (semilla 5068) completada | total 368/400 (92.0%) | réplica: 6.2s | transcurrido: 42.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 69/100 (semilla 5069) completada | total 369/400 (92.2%) | réplica: 6.5s | transcurrido: 42.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 70/100 (semilla 5070) completada | total 370/400 (92.5%) | réplica: 7.0s | transcurrido: 42.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 71/100 (semilla 5071) completada | total 371/400 (92.8%) | réplica: 7.9s | transcurrido: 42.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 72/100 (semilla 5072) completada | total 372/400 (93.0%) | réplica: 6.0s | transcurrido: 42.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 73/100 (semilla 5073) completada | total 373/400 (93.2%) | réplica: 7.1s | transcurrido: 43.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 74/100 (semilla 5074) completada | total 374/400 (93.5%) | réplica: 6.0s | transcurrido: 43.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 75/100 (semilla 5075) completada | total 375/400 (93.8%) | réplica: 6.9s | transcurrido: 43.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 76/100 (semilla 5076) completada | total 376/400 (94.0%) | réplica: 6.6s | transcurrido: 43.3 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 77/100 (semilla 5077) completada | total 377/400 (94.2%) | réplica: 7.8s | transcurrido: 43.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 78/100 (semilla 5078) completada | total 378/400 (94.5%) | réplica: 6.6s | transcurrido: 43.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 79/100 (semilla 5079) completada | total 379/400 (94.8%) | réplica: 6.9s | transcurrido: 43.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 80/100 (semilla 5080) completada | total 380/400 (95.0%) | réplica: 7.2s | transcurrido: 43.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 81/100 (semilla 5081) completada | total 381/400 (95.2%) | réplica: 6.8s | transcurrido: 43.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 82/100 (semilla 5082) completada | total 382/400 (95.5%) | réplica: 6.3s | transcurrido: 44.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 83/100 (semilla 5083) completada | total 383/400 (95.8%) | réplica: 7.0s | transcurrido: 44.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 84/100 (semilla 5084) completada | total 384/400 (96.0%) | réplica: 5.7s | transcurrido: 44.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 85/100 (semilla 5085) completada | total 385/400 (96.2%) | réplica: 7.9s | transcurrido: 44.3 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 86/100 (semilla 5086) completada | total 386/400 (96.5%) | réplica: 6.6s | transcurrido: 44.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 87/100 (semilla 5087) completada | total 387/400 (96.8%) | réplica: 7.2s | transcurrido: 44.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 88/100 (semilla 5088) completada | total 388/400 (97.0%) | réplica: 6.9s | transcurrido: 44.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 89/100 (semilla 5089) completada | total 389/400 (97.2%) | réplica: 6.9s | transcurrido: 44.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 90/100 (semilla 5090) completada | total 390/400 (97.5%) | réplica: 6.9s | transcurrido: 44.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 91/100 (semilla 5091) completada | total 391/400 (97.8%) | réplica: 6.8s | transcurrido: 45.0 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 92/100 (semilla 5092) completada | total 392/400 (98.0%) | réplica: 6.1s | transcurrido: 45.1 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 93/100 (semilla 5093) completada | total 393/400 (98.2%) | réplica: 6.8s | transcurrido: 45.2 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 94/100 (semilla 5094) completada | total 394/400 (98.5%) | réplica: 7.1s | transcurrido: 45.4 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 95/100 (semilla 5095) completada | total 395/400 (98.8%) | réplica: 6.6s | transcurrido: 45.5 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 96/100 (semilla 5096) completada | total 396/400 (99.0%) | réplica: 6.0s | transcurrido: 45.6 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 97/100 (semilla 5097) completada | total 397/400 (99.2%) | réplica: 6.7s | transcurrido: 45.7 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 98/100 (semilla 5098) completada | total 398/400 (99.5%) | réplica: 7.0s | transcurrido: 45.8 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 99/100 (semilla 5099) completada | total 399/400 (99.8%) | réplica: 7.9s | transcurrido: 45.9 min
+[validación] Candidata SA 2 (config_004) | configuración 4/4 | réplica 100/100 (semilla 5100) completada | total 400/400 (100.0%) | réplica: 7.2s | transcurrido: 46.0 min
+
+=== Validación en simulador: 4 soluciones x 100 réplicas ===
+
+Ranking 1 | Candidata SA 1 (config_003) | nota = 39.939
+   n_llamados              1497.22  ± 8.28
+   p90_P1                     5.08  ± 0.10
+   p90_P2                     6.56  ± 0.12
+   p90_P3                     9.22  ± 0.16
+   p90_P4                    13.81  ± 0.42
+   p90_P5                    17.63  ± 0.76
+   p95_P1                     6.17  ± 0.23
+   p95_P2                     8.01  ± 0.23
+   p95_P3                    11.19  ± 0.29
+   p95_P4                    17.35  ± 0.60
+   p95_P5                    22.60  ± 0.92
+   p99_P1                     8.53  ± 0.46
+   p99_P2                    11.89  ± 0.59
+   p99_P3                    16.24  ± 0.73
+   p99_P4                    24.61  ± 1.05
+   p99_P5                    31.62  ± 1.35
+   pct_dentro_P1             99.20  ± 0.25
+   pct_dentro_P2             98.89  ± 0.23
+   pct_dentro_P3             98.37  ± 0.26
+   pct_dentro_P4             95.38  ± 0.55
+   pct_dentro_P5             93.06  ± 0.85
+   pct_espera                 0.01  ± 0.02
+   pct_zonas_cubiertas       98.19  ± 0.40
+   sin_disponibles_pct        0.00  ± 0.01
+   t_prom_P1                  3.01  ± 0.05
+   t_prom_P2                  3.80  ± 0.05
+   t_prom_P3                  5.31  ± 0.07
+   t_prom_P4                  7.56  ± 0.15
+   t_prom_P5                  9.05  ± 0.24
+   t_prom_peor10_zonas       10.13  ± 0.19
+   tiempo_alerta_pct         19.86  ± 1.09
+   tiempo_critico_pct         6.36  ± 0.98
+
+Ranking 2 | Candidata SA 2 (config_004) | nota = 39.975
+   n_llamados              1497.22  ± 8.28
+   p90_P1                     5.11  ± 0.11
+   p90_P2                     6.59  ± 0.12
+   p90_P3                     9.19  ± 0.15
+   p90_P4                    13.78  ± 0.41
+   p90_P5                    17.54  ± 0.77
+   p95_P1                     6.13  ± 0.22
+   p95_P2                     8.03  ± 0.22
+   p95_P3                    11.16  ± 0.26
+   p95_P4                    17.37  ± 0.56
+   p95_P5                    22.45  ± 0.92
+   p99_P1                     8.53  ± 0.46
+   p99_P2                    11.64  ± 0.53
+   p99_P3                    16.31  ± 0.73
+   p99_P4                    24.59  ± 1.01
+   p99_P5                    31.32  ± 1.39
+   pct_dentro_P1             99.16  ± 0.24
+   pct_dentro_P2             98.90  ± 0.23
+   pct_dentro_P3             98.41  ± 0.25
+   pct_dentro_P4             95.31  ± 0.53
+   pct_dentro_P5             93.07  ± 0.84
+   pct_espera                 0.01  ± 0.01
+   pct_zonas_cubiertas       98.15  ± 0.47
+   sin_disponibles_pct        0.00  ± 0.01
+   t_prom_P1                  3.00  ± 0.05
+   t_prom_P2                  3.82  ± 0.05
+   t_prom_P3                  5.31  ± 0.07
+   t_prom_P4                  7.55  ± 0.14
+   t_prom_P5                  9.03  ± 0.25
+   t_prom_peor10_zonas       10.13  ± 0.19
+   tiempo_alerta_pct         19.84  ± 1.10
+   tiempo_critico_pct         6.35  ± 0.99
+
+Ranking 3 | Greedy (config_002) | nota = 41.586
+   n_llamados              1497.22  ± 8.28
+   p90_P1                     5.29  ± 0.10
+   p90_P2                     6.97  ± 0.14
+   p90_P3                     9.66  ± 0.17
+   p90_P4                    14.65  ± 0.44
+   p90_P5                    18.58  ± 0.75
+   p95_P1                     6.29  ± 0.18
+   p95_P2                     8.47  ± 0.24
+   p95_P3                    11.80  ± 0.31
+   p95_P4                    18.51  ± 0.63
+   p95_P5                    23.66  ± 0.91
+   p99_P1                     9.08  ± 0.48
+   p99_P2                    12.71  ± 0.69
+   p99_P3                    17.40  ± 0.90
+   p99_P4                    26.93  ± 1.58
+   p99_P5                    33.61  ± 1.87
+   pct_dentro_P1             99.11  ± 0.23
+   pct_dentro_P2             98.56  ± 0.25
+   pct_dentro_P3             98.00  ± 0.31
+   pct_dentro_P4             94.50  ± 0.56
+   pct_dentro_P5             92.14  ± 0.81
+   pct_espera                 0.06  ± 0.06
+   pct_zonas_cubiertas       98.09  ± 0.42
+   sin_disponibles_pct        0.03  ± 0.03
+   t_prom_P1                  3.09  ± 0.05
+   t_prom_P2                  3.96  ± 0.06
+   t_prom_P3                  5.51  ± 0.07
+   t_prom_P4                  7.89  ± 0.16
+   t_prom_P5                  9.42  ± 0.25
+   t_prom_peor10_zonas       10.49  ± 0.21
+   tiempo_alerta_pct         19.92  ± 1.11
+   tiempo_critico_pct         6.72  ± 0.98
+
+Ranking 4 | Caso base (config_001) | nota = 58.726
+   n_llamados              1497.22  ± 8.28
+   p90_P1                     7.55  ± 0.34
+   p90_P2                     9.77  ± 0.29
+   p90_P3                    13.53  ± 0.36
+   p90_P4                    20.45  ± 0.65
+   p90_P5                    25.93  ± 1.12
+   p95_P1                     9.71  ± 0.63
+   p95_P2                    12.51  ± 0.57
+   p95_P3                    17.15  ± 0.71
+   p95_P4                    25.78  ± 1.10
+   p95_P5                    32.35  ± 1.62
+   p99_P1                    13.93  ± 1.13
+   p99_P2                    18.62  ± 0.96
+   p99_P3                    25.79  ± 1.29
+   p99_P4                    37.99  ± 2.03
+   p99_P5                    46.21  ± 2.66
+   pct_dentro_P1             95.77  ± 0.62
+   pct_dentro_P2             94.49  ± 0.51
+   pct_dentro_P3             92.80  ± 0.53
+   pct_dentro_P4             86.42  ± 0.75
+   pct_dentro_P5             83.47  ± 1.04
+   pct_espera                 0.74  ± 0.43
+   pct_zonas_cubiertas       90.37  ± 0.98
+   sin_disponibles_pct        0.42  ± 0.27
+   t_prom_P1                  3.99  ± 0.12
+   t_prom_P2                  5.08  ± 0.11
+   t_prom_P3                  7.05  ± 0.14
+   t_prom_P4                 10.21  ± 0.25
+   t_prom_P5                 12.40  ± 0.39
+   t_prom_peor10_zonas       16.39  ± 0.37
+   tiempo_alerta_pct         19.19  ± 1.19
+   tiempo_critico_pct        10.65  ± 1.05
+
+Resultados guardados en /Users/juanluispiwonka/Desktop/ING UC/2026-2/CAPSTONE/repositorio clonado 12:11/capstone/Resultados/solucion_constante_seed_6_20261126_235143_865561_3a8e9c7d/validacion_simulador.csv
+
+Candidata del SA seleccionada: config_003 (SA) | nota = 39.939

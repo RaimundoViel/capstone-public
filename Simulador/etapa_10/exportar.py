@@ -12,6 +12,7 @@ from .aleatoriedad import VERSION_SEMILLAS, derivar_semilla
 from .estadisticas import indicadores_replica
 from .experimento import huellas_codigo, huellas_parametros
 from .modelos import EscenarioSimulacion, RealizacionReplica
+from .diagnostico import filas_disponibilidad
 
 
 def _json(path, datos):
@@ -91,6 +92,7 @@ def exportar_experimento(raiz, carpeta, plan, configuracion, realizaciones,
         "estado": "ejecutado" if resultados is not None else "preparado_sin_motor",
         "plan": asdict(plan),
         "configuracion": dict(sorted(configuracion.ambulancias_por_base.items())),
+        "flota_total": configuracion.flota_total,
         "python": platform.python_version(),
         "scipy": scipy_version,
         "version_semillas": VERSION_SEMILLAS,
@@ -126,6 +128,10 @@ def exportar_experimento(raiz, carpeta, plan, configuracion, realizaciones,
                 "escenario": r.escenario.id, "replica": r.numero,
                 "configuracion": dict(resultado.configuracion), "fin_min": resultado.fin_min,
                 "version_motor": resultado.version_motor,
+                "retencion_estrategica": resultado.retencion_estrategica,
+                "retenciones": resultado.retenciones,
+                "disponibilidad": [dict(bloque=b, disponibles=n, minutos=t)
+                                   for b, n, t in resultado.disponibilidad],
                 "huellas_codigo": dict(resultado.huellas_codigo),
                 "registros": [asdict(registro) for registro in resultado.registros],
             })
@@ -135,6 +141,10 @@ def exportar_experimento(raiz, carpeta, plan, configuracion, realizaciones,
                 indicadores.append([r.escenario.id, r.numero, *clave, valor])
     _csv(carpeta / "demanda_por_replica.csv", ["escenario", "replica", "bloque", "llamados"], conteos)
     if resultados is not None:
+        _csv(carpeta / "distribucion_disponibilidad.csv",
+             ["escenario", "replica", "retencion_estrategica", "ambito", "disponibles", "minutos", "porcentaje_tiempo"],
+             ([r.realizacion.escenario.id, r.realizacion.numero, r.retencion_estrategica, *fila]
+              for r in resultados for fila in filas_disponibilidad(r.disponibilidad)))
         _csv(carpeta / "kpis_por_replica.csv",
              ["escenario", "replica", "ambito", "indicador", "grupo", "unidad", "valor"], indicadores)
         _csv(carpeta / "resumen_entre_replicas.csv",

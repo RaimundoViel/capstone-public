@@ -1,0 +1,34 @@
+{
+  "estado": "OK",
+  "filas": {
+    "zonas.csv": 81,
+    "macrozonas.csv": 9,
+    "bases.csv": 65,
+    "hospitales.csv": 10,
+    "congestion.csv": 405,
+    "prioridades.csv": 5,
+    "bloques.csv": 5,
+    "probabilidades_zona.csv": 81,
+    "tiempo_escena.csv": 5,
+    "tiempo_entrega.csv": 42,
+    "configuracion_observada.csv": 25
+  },
+  "suma_probabilidades_zona": 1.0,
+  "suma_probabilidades_prioridad": 0.999999999,
+  "cobertura_entrega": 42,
+  "huellas_exportacion": "OK",
+  "fecha": "2026-10-02",
+  "contraste_fuentes": {
+    "escena_igual_etapa_0": true,
+    "entrega_igual_etapa_0": true,
+    "conteos_zonales_iguales_log": 81,
+    "recepciones_log": 90246,
+    "reestimaciones": 0
+  },
+  "pruebas_rechazo": [
+    "zona inexistente en congestion",
+    "escala negativa",
+    "parametro no finito",
+    "suma de probabilidades incorrecta"
+  ]
+}

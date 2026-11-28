@@ -17,7 +17,7 @@ from .modelos import PlanExperimento, RealizacionReplica, ResultadoReplica
 ARCHIVOS_PARAMETROS = (
     "bases.csv", "hospitales.csv", "zonas.csv", "macrozonas.csv", "prioridades.csv",
     "bloques.csv", "congestion.csv", "probabilidades_zona.csv", "tiempo_escena.csv",
-    "tiempo_entrega.csv", "constantes.json",
+    "tiempo_entrega.csv", "constantes.json", "retencion.json",
 )
 
 
@@ -41,7 +41,8 @@ def preparar_replica(raiz, escenario, numero: int, semilla_maestra: int = 42):
     catalogos = cargar_catalogos(raiz)
     demanda = derivar_semilla(semilla_maestra, escenario.id, numero, "demanda")
     duraciones = derivar_semilla(semilla_maestra, escenario.id, numero, "duraciones")
-    generador = GeneradorDemanda(catalogos, raiz, Escenario(escenario.id, demanda))
+    generador = GeneradorDemanda(catalogos, raiz, Escenario(escenario.id, demanda),
+                                 factor_demanda=escenario.factor_demanda)
     llamados = generador.generar_jornada(dia=numero).llamados
     if huellas_parametros(raiz) != huellas:
         raise ValueError("Los parametros cambiaron durante la preparacion.")
@@ -117,7 +118,14 @@ def ejecutar_replica(raiz, realizacion: RealizacionReplica, configuracion: Confi
     if huellas_parametros(raiz) != realizacion.huellas_parametros or huellas_codigo() != codigo:
         raise ValueError("Las entradas o el codigo cambiaron durante la ejecucion.")
     return ResultadoReplica(realizacion, tuple(sorted(configuracion.ambulancias_por_base.items())),
-                            registros, estado.minuto_actual, version_motor, codigo)
+                            registros, estado.minuto_actual, version_motor, codigo,
+                            getattr(motor, "retencion_estrategica", False),
+                            tuple(dict(atencion_id=i, inicio_min=a.inicio_retencion_min,
+                                       fin_min=a.fin_retencion_min, vencimiento_min=a.vencimiento_retencion_min,
+                                       estado_inicio=a.estado_inicio_retencion, motivo=a.motivo_retencion,
+                                       motivo_fin=a.motivo_fin_retencion)
+                                  for i, a in estado.atenciones.items() if a.inicio_retencion_min is not None),
+                            getattr(motor, "disponibilidad", ()))
 
 
 def _cerrar_replica(contexto, flota_inicial):
@@ -152,7 +160,7 @@ def _cerrar_replica(contexto, flota_inicial):
             raise ValueError(f"Destino incompatible: {l.id}.")
         ocupaciones.setdefault(a.ambulancia_id, []).append((a.despacho_min, a.fin_entrega_min))
         registros.append(RegistroAtencion(l.id, l.prioridad_id, l.zona_id, l.recepcion_min,
-                                          a.despacho_min, a.llegada_escena_min))
+                                          a.despacho_min, a.llegada_escena_min, a.espera_recurso_min, a.retencion_min))
     for intervalos in ocupaciones.values():
         intervalos.sort()
         if any(anterior[1] > siguiente[0] for anterior, siguiente in zip(intervalos, intervalos[1:])):

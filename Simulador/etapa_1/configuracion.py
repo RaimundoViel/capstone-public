@@ -14,8 +14,11 @@ MINIMO_BASE_ACTIVA = 4
 @dataclass(frozen=True)
 class ConfiguracionInicial:
     ambulancias_por_base: Mapping[str, int]
+    flota_total: int = FLOTA_TOTAL
 
     def __post_init__(self):
+        if type(self.flota_total) is not int or self.flota_total < 1:
+            raise ValueError("La flota total debe ser un entero positivo.")
         object.__setattr__(self, "ambulancias_por_base",
                            MappingProxyType(dict(self.ambulancias_por_base)))
 
@@ -38,8 +41,8 @@ class ConfiguracionInicial:
                 errores.append(f"{base}: excede capacidad inicial "
                                f"{catalogos.bases[base].capacidad}.")
         cantidades = list(self.ambulancias_por_base.values())
-        if all(type(n) is int for n in cantidades) and sum(cantidades) != FLOTA_TOTAL:
-            errores.append(f"La flota debe sumar exactamente {FLOTA_TOTAL}; "
+        if all(type(n) is int for n in cantidades) and sum(cantidades) != self.flota_total:
+            errores.append(f"La flota debe sumar exactamente {self.flota_total}; "
                            f"suma {sum(cantidades)}.")
         if errores:
             raise ValueError("Configuración inválida:\n- " + "\n- ".join(errores))

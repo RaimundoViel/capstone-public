@@ -1,0 +1,17 @@
+{
+  "evento": "fin",
+  "iteracion": 500,
+  "evaluados": 470,
+  "temperatura": 0.5,
+  "nota_actual": 41.5127157128985,
+  "mejor_nota": 40.09738665851503,
+  "sin_mejora": 264,
+  "segundos": 26520.43296599388,
+  "aceptados": 345,
+  "tasa_aceptacion": 0.7340425531914894,
+  "motivo_detencion": "max_iter",
+  "configuraciones_evaluadas": 430,
+  "llamadas_evaluador": 471,
+  "replicas_ejecutadas": 3432,
+  "segundos_sa_total": 26520.184235500055
+}

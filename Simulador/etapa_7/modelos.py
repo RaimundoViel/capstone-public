@@ -33,3 +33,5 @@ class ResultadoJornada:
     historial: tuple[EstadoTemporal, ...]
     viajes: dict[tuple[str, str], Viaje]
     duraciones: dict[tuple[str, str], DuracionGenerada]
+    retencion_estrategica: bool = False
+    eventos_retencion: tuple[tuple[str, float, str], ...] = ()
